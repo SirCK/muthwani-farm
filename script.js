@@ -1,7 +1,7 @@
 // 1. Put your WhatsApp number here (international format, no +, spaces or leading 0)
 const WHATSAPP = "254714346767";
 
-const PRICE_PER_TRAY = 480; // 30 eggs x KES 16
+const PRICE_PER_TRAY = 450; // 30 eggs x KES 15
 const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 const kes = (n) => "KES " + n.toLocaleString("en-KE");
 
