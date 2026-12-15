@@ -23,7 +23,7 @@ function render() {
   $("eggsTotal").textContent = `${trays * 30} eggs`;
   $("total").textContent = kes(total);
   $("orderBtn").href = wa(
-    `Hi Meadowlay Farm, I'd like to order ${trays} ${trays === 1 ? "tray" : "trays"} of eggs (${trays * 30} eggs) for ${kes(total)}. My delivery location is: `
+    `Hi Muthwani Farm, I'd like to order ${trays} ${trays === 1 ? "tray" : "trays"} of eggs (${trays * 30} eggs) for ${kes(total)}. My delivery location is: `
   );
   const t = $("total");
   t.classList.remove("pop");
