@@ -60,7 +60,7 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; margin-bottom: 1.6
 .eggs { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
 .big { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; margin-bottom: 1.2rem; }
 .big b { color: var(--moss); font-weight: 800; }
-.eggs a { color: var(--moss); font-weight: 600; }
+.eggs a:not(.btn) { color: var(--moss); font-weight: 600; }
 .order { background: var(--leaf); color: #fff; padding: 2rem; border-radius: 20px; }
 .order h3 { font-size: 1.5rem; margin-bottom: 1.2rem; }
 .stepper { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,.1); border-radius: 14px; padding: .6rem; }
@@ -113,4 +113,26 @@ footer .copy { opacity: .6; font-size: .9rem; margin-top: 1rem; }
   .egg { opacity: 1; }
   .ring { opacity: .3; transform: scale(.6); }
   html { scroll-behavior: auto; }
+}
+
+/* M-Pesa payment (order box) */
+.order .btn { display: block; width: 100%; text-align: center; margin-top: .7rem; }
+.order .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+.order label { display: block; margin-top: 1.2rem; font-weight: 600; }
+.order input { width: 100%; margin-top: .4rem; padding: .8rem 1rem; border: 0; border-radius: 12px; font: inherit; }
+.pay-status { min-height: 1.4rem; margin-top: .8rem; font-size: .95rem; }
+.pay-status.ok { color: #9be7a8; }
+.pay-status.err { color: #ffb4a8; }
+.or { text-align: center; opacity: .7; margin-top: .8rem; }
+
+/* Skip link and mobile menu */
+.skip { position: absolute; left: -999px; top: .5rem; z-index: 20; background: var(--maize); color: var(--ink); padding: .6rem 1rem; border-radius: 8px; font-weight: 600; }
+.skip:focus { left: .5rem; }
+.menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; padding: .2rem .5rem; }
+@media (max-width: 800px) {
+  .menu-btn { display: block; }
+  .nav nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; background: var(--leaf); padding: 1rem 5% 1.5rem; }
+  .nav.open nav { display: flex; }
+  .nav.open { background: var(--leaf); }
+  .nav nav a:not(.btn) { display: block; font-size: 1.1rem; }
 }

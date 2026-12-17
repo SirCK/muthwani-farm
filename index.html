@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muthwani Farm | Organic farm produce, Muthwani</title>
-  <meta name="description" content="Organic eggs, chicken, maize, beans, onions and fruits from Muthwani Farm in Muthwani. Eggs KES 16 each, KES 480 a tray." />
+  <meta name="description" content="Organic eggs, chicken, maize, beans, onions and fruits from Muthwani Farm in Muthwani. Eggs KES 16 each, KES 450 a tray." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
@@ -69,7 +69,12 @@
         </div>
         <p class="total">Total <strong id="total">KES 450</strong></p>
         <p class="free">Free delivery within 5 km</p>
-        <a class="btn" id="orderBtn" href="#">Send order on WhatsApp</a>
+        <label for="phone">M-Pesa number</label>
+        <input id="phone" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel" />
+        <button type="button" class="btn" id="payBtn">Pay with M-Pesa</button>
+        <p class="pay-status" id="payStatus" role="status" aria-live="polite"></p>
+        <p class="or">or</p>
+        <a class="btn ghost" id="orderBtn" href="#">Send order on WhatsApp</a>
       </div>
     </section>
 

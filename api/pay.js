@@ -10,8 +10,16 @@ function normalisePhone(input) {
   return null;
 }
 
-module.exports = async (req, res) => {
+async function handle(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Use POST." });
+
+  // Only accept requests coming from this site's own pages
+  try {
+    const origin = req.headers.origin;
+    if (origin && new URL(origin).host !== req.headers.host) return res.status(403).json({ error: "Not allowed." });
+  } catch (e) {
+    return res.status(403).json({ error: "Not allowed." });
+  }
 
   const trays = Number(req.body && req.body.trays);
   const phone = normalisePhone(req.body && req.body.phone);
@@ -31,4 +39,13 @@ module.exports = async (req, res) => {
 
   // Live Daraja call goes here once you have credentials.
   return res.status(501).json({ error: "Live M-Pesa is not configured yet." });
+}
+
+module.exports = async (req, res) => {
+  try {
+    return await handle(req, res);
+  } catch (e) {
+    console.error("pay error", e);
+    return res.status(500).json({ error: "Something went wrong. Please try again." });
+  }
 };
