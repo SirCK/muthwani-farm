@@ -11,13 +11,17 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip" href="#top">Skip to content</a>
 
   <header class="nav" id="nav">
     <a class="logo" href="#top">Muthwani Farm</a>
-    <nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+    <nav id="menu">
       <a href="#produce">Produce</a>
       <a href="#eggs">Eggs</a>
       <a href="#delivery">Delivery</a>
+      <a href="#terms">Terms</a>
+      <a href="#contact">Contact</a>
       <a class="btn small" data-wa="Hi Muthwani Farm, I'd like to place an order." href="#">Order on WhatsApp</a>
     </nav>
   </header>
@@ -70,7 +74,7 @@
         <p class="total">Total <strong id="total">KES 450</strong></p>
         <p class="free">Free delivery within 5 km</p>
         <label for="phone">M-Pesa number</label>
-        <input id="phone" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel" />
+        <input id="phone" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel" maxlength="16" />
         <button type="button" class="btn" id="payBtn">Pay with M-Pesa</button>
         <p class="pay-status" id="payStatus" role="status" aria-live="polite"></p>
         <p class="or">or</p>
@@ -101,7 +105,7 @@
     </section>
   </main>
 
-  <footer>
+  <footer id="contact">
     <p><strong>Muthwani Farm</strong>, Muthwani</p>
     <p>Orders and questions: <a data-wa="Hi Muthwani Farm," href="#">WhatsApp us</a></p>
     <p class="copy">&copy; <span id="year"></span> Muthwani Farm</p>
