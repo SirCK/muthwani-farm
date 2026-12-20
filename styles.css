@@ -136,3 +136,5 @@ footer .copy { opacity: .6; font-size: .9rem; margin-top: 1rem; }
   .nav.open { background: var(--leaf); }
   .nav nav a:not(.btn) { display: block; font-size: 1.1rem; }
 }
+
+footer a { text-underline-offset: 4px; }

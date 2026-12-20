@@ -22,14 +22,24 @@ function render() {
   $("unit").textContent = trays === 1 ? "tray" : "trays";
   $("eggsTotal").textContent = `${trays * 30} eggs`;
   $("total").textContent = kes(total);
-  $("orderBtn").href = wa(
-    `Hi Muthwani Farm, I'd like to order ${trays} ${trays === 1 ? "tray" : "trays"} of eggs (${trays * 30} eggs) for ${kes(total)}. My delivery location is: `
-  );
+  updateLink();
   const t = $("total");
   t.classList.remove("pop");
   void t.offsetWidth; // restart the animation
   t.classList.add("pop");
 }
+function updateLink() {
+  const total = trays * PRICE_PER_TRAY;
+  const name = $("custName").value.trim();
+  const place = $("custPlace").value.trim();
+  $("orderBtn").href = wa(
+    `Hi Muthwani Farm, I'd like to order ${trays} ${trays === 1 ? "tray" : "trays"} of eggs (${trays * 30} eggs) for ${kes(total)}.` +
+    (name ? ` My name is ${name}.` : "") +
+    ` My delivery location is: ${place}`
+  );
+}
+$("custName").oninput = $("custPlace").oninput = updateLink;
+
 $("plus").onclick = () => { trays = Math.min(trays + 1, 20); render(); };
 $("minus").onclick = () => { trays = Math.max(trays - 1, 1); render(); };
 render();
@@ -94,3 +104,8 @@ const menuBtn = $("menuBtn");
 const setMenu = (open) => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); };
 menuBtn.onclick = () => setMenu(!nav.classList.contains("open"));
 $("menu").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+
+// The test payment is shown on previews and local testing only, never on the live site.
+// When real M-Pesa is ready, change this to: const SHOW_PAYMENT = true;
+const SHOW_PAYMENT = location.hostname !== "muthwani-farm.vercel.app";
+$("payBox").hidden = !SHOW_PAYMENT;

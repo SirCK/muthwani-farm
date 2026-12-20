@@ -8,6 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Muthwani Farm | Organic farm produce, Muthwani" />
+  <meta property="og:description" content="Eggs KES 16 each, KES 450 a tray. Order on WhatsApp. Delivery Sunday to Friday." />
+  <meta property="og:url" content="https://muthwani-farm.vercel.app/" />
+  <meta property="og:image" content="https://muthwani-farm.vercel.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -73,11 +80,17 @@
         </div>
         <p class="total">Total <strong id="total">KES 450</strong></p>
         <p class="free">Free delivery within 5 km</p>
-        <label for="phone">M-Pesa number</label>
-        <input id="phone" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel" maxlength="16" />
-        <button type="button" class="btn" id="payBtn">Pay with M-Pesa</button>
-        <p class="pay-status" id="payStatus" role="status" aria-live="polite"></p>
-        <p class="or">or</p>
+        <label for="custName">Your name</label>
+        <input id="custName" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Amina" />
+        <label for="custPlace">Delivery location</label>
+        <input id="custPlace" type="text" autocomplete="street-address" maxlength="100" placeholder="Estate, road or landmark" />
+        <div id="payBox">
+          <label for="phone">M-Pesa number (test payment)</label>
+          <input id="phone" type="tel" inputmode="numeric" placeholder="07XX XXX XXX" autocomplete="tel" maxlength="16" />
+          <button type="button" class="btn" id="payBtn">Pay with M-Pesa</button>
+          <p class="pay-status" id="payStatus" role="status" aria-live="polite"></p>
+          <p class="or">or</p>
+        </div>
         <a class="btn ghost" id="orderBtn" href="#">Send order on WhatsApp</a>
       </div>
     </section>
@@ -91,9 +104,11 @@
       <div>
         <h2>From our gate to your door</h2>
         <p>We collect in the morning, pack the same day and deliver to you. We start in Muthwani and the surrounding area.</p>
+        <p><strong>Delivery:</strong> Sunday to Friday. We rest on Saturdays.<br /><strong>Orders:</strong> taken from 8 am to 6 pm.</p>
         <details id="terms" open>
           <summary>Delivery terms</summary>
           <ul>
+            <li>We deliver Sunday to Friday and rest on Saturdays. Orders are taken from 8 am to 6 pm.</li>
             <li>Free delivery applies to orders of one tray (30 eggs) or more.</li>
             <li>It covers delivery points within 5 km of our farm in Muthwani.</li>
             <li>Beyond 5 km we tell you the delivery fee before you confirm.</li>
@@ -107,6 +122,7 @@
 
   <footer id="contact">
     <p><strong>Muthwani Farm</strong>, Muthwani</p>
+    <p>Open Sunday to Friday, 8 am to 6 pm. <a href="https://www.google.com/maps/place/muthwani/@-1.4074355,37.165693,2256m/data=!3m1!1e3!4m6!3m5!1s0x182f797654e4dce9:0xb9eaac94858ef178!8m2!3d-1.4070797!4d37.170786!16s%2Fg%2F11b6_cbk76" target="_blank" rel="noopener">Find us on Google Maps</a></p>
     <p>Orders and questions: <a data-wa="Hi Muthwani Farm," href="#">WhatsApp us</a></p>
     <p class="copy">&copy; <span id="year"></span> Muthwani Farm</p>
   </footer>
