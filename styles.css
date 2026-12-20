@@ -138,3 +138,11 @@ footer .copy { opacity: .6; font-size: .9rem; margin-top: 1rem; }
 }
 
 footer a { text-underline-offset: 4px; }
+
+/* Map link on the delivery graphic */
+.radar-col { display: grid; justify-items: center; gap: 1rem; width: 100%; max-width: 340px; margin: auto; }
+.radar-link { display: block; width: 100%; border-radius: 50%; text-decoration: none; }
+.radar-link .pin { transition: background .2s, transform .2s; }
+.radar-link:hover .pin { background: var(--moss); transform: translate(-50%, -50%) scale(1.06); }
+.hint { position: absolute; top: 62%; left: 50%; transform: translateX(-50%); font-size: .85rem; font-weight: 600; color: var(--moss); white-space: nowrap; }
+.map-link { color: var(--moss); font-weight: 600; text-underline-offset: 5px; }
