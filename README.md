@@ -130,7 +130,7 @@ Wait for a **Ready** deployment in the Vercel Deployments tab, then refresh the 
 
 ## License
 
-No license has been chosen yet. Until one is added, all rights are reserved by the author.
+Copyright © 2026 Caleb Mounde. All rights reserved
 
 ## Author
 
