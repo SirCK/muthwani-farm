@@ -22,6 +22,9 @@ Current commercial rules shown on the page:
 - Produce list with a WhatsApp enquiry link for each product
 - Egg order builder: choose the number of trays, see the total, send the order on WhatsApp
 - Delivery area graphic (5 km radius) and collapsible delivery terms
+- Delivery days and order hours, plus a Google Maps link
+- Name and delivery location fields included in the WhatsApp order
+- Link preview image and favicon for shared links
 - Respects the device's reduced-motion setting
 
 ## Tech stack
@@ -39,6 +42,8 @@ muthwani-farm/
   index.html     page structure and content
   styles.css     styling and animations
   script.js      WhatsApp links, order builder, scroll and menu behaviour
+  favicon.svg    browser tab icon
+  og-image.png   preview image shown when the link is shared
   vercel.json    security headers (on the payments-test branch)
   api/           simulated M-Pesa payment functions (on the payments-test branch)
     pay.js
@@ -71,10 +76,12 @@ Live Server cannot run the `api` folder, so the payment button works only on a V
 - **WhatsApp number:** edit `WHATSAPP` on line 2 of `script.js`. Use international format with no plus sign, spaces or leading zero (for example `254712345678`).
 - **Tray price:** edit `PRICE_PER_TRAY` in `script.js`, then update the KES text in `index.html`.
 - **Colours:** edit the variables at the top of `styles.css`.
+- **Test payment visibility:** `SHOW_PAYMENT` at the bottom of `script.js` hides the test payment box on the live address and shows it on previews and local testing. Set it to `true` only when real M-Pesa payments are ready.
+- **Delivery days, hours and the map link:** these are plain text and links in `index.html` (delivery section and footer).
 
 ## Simulated M-Pesa payment (payments-test branch)
 
-The `api` folder holds a test version of an M-Pesa STK Push payment. **It never contacts Safaricom and never takes real money.**
+The `api` folder holds a test version of an M-Pesa STK Push payment. **It never contacts Safaricom and never takes real money.** The payment box is hidden on the live site (`muthwani-farm.vercel.app`) and shown only on previews and local testing.
 
 - `pay.js` checks the tray count and phone number, calculates the price on the server and starts the (simulated) payment.
 - `status.js` reports the result. The page asks it every two seconds.
@@ -117,15 +124,13 @@ Wait for a **Ready** deployment in the Vercel Deployments tab, then refresh the 
 ## Roadmap
 
 - Real photos of the farm, hens and produce
-- Link preview image and favicon for shared links
-- Name and delivery location fields in the order form
 - Live M-Pesa payment through Daraja, with an on/off switch
 - Wholesale section for retailers and suppliers
 - Custom domain
 
 ## License
 
-No license has been chosen yet. Until one is added, all rights are reserved by the author.
+Copyright © 2026 Caleb Mounde. All rights reserved.
 
 ## Author
 
