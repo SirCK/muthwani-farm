@@ -1,5 +1,5 @@
 // 1. Put your WhatsApp number here (international format, no +, spaces or leading 0)
-const WHATSAPP = "254714346767";
+const WHATSAPP = "254700000000";
 
 const PRICE_PER_TRAY = 450; // tray of 30 eggs
 const wa = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
@@ -109,3 +109,111 @@ $("menu").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(
 // When real M-Pesa is ready, change this to: const SHOW_PAYMENT = true;
 const SHOW_PAYMENT = location.hostname !== "muthwani-farm.vercel.app";
 $("payBox").hidden = !SHOW_PAYMENT;
+
+// Produce catalogue. "crop" items are retail or wholesale; "animal" items are ordered by quantity.
+const PRODUCTS = [
+  { name: "Eggs", img: "eggs", bg: "#f7ecd9", cat: "farm", mode: "crop", retail: "KES 16 each, KES 450 a tray of 30" },
+  { name: "Beans", img: "beans", bg: "#f3dfe0", cat: "veg", mode: "crop", options: ["Wairimu", "Rosecoco", "Mwitemania", "Nyayo", "Yellow beans"] },
+  { name: "Onions", img: "onion", bg: "#f3e1e8", cat: "veg", mode: "crop" },
+  { name: "Tomatoes", img: "tomato", bg: "#fbe3df", cat: "veg", mode: "crop" },
+  { name: "Sweet potatoes", img: "sweetpotato", bg: "#efe2ea", cat: "veg", mode: "crop" },
+  { name: "Maize", img: "maize", bg: "#fbf1c7", cat: "veg", mode: "crop" },
+  { name: "Carrots", img: "carrot", bg: "#fde8d2", cat: "veg", mode: "crop" },
+  { name: "Sukuma wiki", img: "sukuma", bg: "#e0f0dd", cat: "veg", mode: "crop" },
+  { name: "Managu", img: "managu", bg: "#dcebd8", cat: "veg", mode: "crop" },
+  { name: "Mangoes", img: "mango", bg: "#fdf0cf", cat: "fruit", mode: "crop" },
+  { name: "Bananas", img: "banana", bg: "#fdf3c5", cat: "fruit", mode: "crop" },
+  { name: "Honey", img: "honey", bg: "#fbefcf", cat: "farm", mode: "crop" },
+  { name: "Fish", img: "fish", bg: "#dcebf4", cat: "live", mode: "animal", unit: ["fish", "fish"] },
+  { name: "Chicken", img: "chicken", bg: "#f6e4d6", cat: "live", mode: "animal", unit: ["chicken", "chickens"] },
+  { name: "Rabbits", img: "rabbit", bg: "#ece8e1", cat: "live", mode: "animal", unit: ["rabbit", "rabbits"] }
+];
+const CATS = [["all", "All"], ["veg", "Vegetables and grains"], ["fruit", "Fruit"], ["farm", "Eggs and honey"], ["live", "Live animals"]];
+const mk = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+};
+
+function productCard(p) {
+  let mode = "retail", qty = 1, option = p.options ? p.options[0] : "";
+  const card = mk("article", "p-card");
+  card.dataset.cat = p.cat;
+  const box = mk("div", "p-img");
+  box.style.background = p.bg;
+  const img = mk("img");
+  img.src = `images/${p.img}.svg`; img.alt = p.name; img.loading = "lazy"; img.width = 200; img.height = 200;
+  box.append(img);
+  card.append(box, mk("h3", "", p.name));
+
+  if (p.options) {
+    const sel = mk("select", "p-select");
+    sel.setAttribute("aria-label", p.name + " variety");
+    p.options.forEach((o) => sel.append(new Option(o, o)));
+    sel.onchange = () => { option = sel.value; update(); };
+    card.append(sel);
+  }
+  const seg = mk("div", "seg");
+  const price = mk("p", "p-price");
+  const cta = mk("a", "btn");
+  const count = mk("strong", "", "1");
+
+  if (p.mode === "crop") {
+    seg.setAttribute("role", "group");
+    seg.setAttribute("aria-label", p.name + " buying option");
+    const btns = [["retail", "Retail"], ["wholesale", "Wholesale"]].map(([m, label]) => {
+      const b = mk("button", "", label);
+      b.type = "button";
+      b.onclick = () => { mode = m; update(); };
+      b.dataset.m = m;
+      return b;
+    });
+    seg.append(...btns);
+  } else {
+    seg.classList.add("qty");
+    const minus = mk("button", "", "\u2212"), plus = mk("button", "", "+");
+    minus.type = plus.type = "button";
+    minus.setAttribute("aria-label", "Fewer"); plus.setAttribute("aria-label", "More");
+    minus.onclick = () => { qty = Math.max(1, qty - 1); update(); };
+    plus.onclick = () => { qty = Math.min(500, qty + 1); update(); };
+    seg.append(minus, count, plus);
+  }
+  card.append(seg, price, cta);
+
+  function update() {
+    const what = p.name + (option ? ` (${option})` : "");
+    seg.querySelectorAll("button[data-m]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === mode));
+    cta.target = "_blank"; cta.rel = "noopener";
+    if (p.mode === "animal") {
+      const word = p.unit[qty === 1 ? 0 : 1];
+      count.textContent = qty;
+      price.textContent = "Ask for today's price";
+      cta.textContent = `Ask about ${qty} ${word}`;
+      cta.href = wa(`Hi Muthwani Farm, I'd like ${qty} ${word}. What is the price and when can I get them?`);
+    } else if (mode === "retail") {
+      price.textContent = p.retail || "Ask for today's price";
+      if (p.name === "Eggs") { cta.textContent = "Order eggs"; cta.href = "#eggs"; cta.removeAttribute("target"); }
+      else { cta.textContent = "Ask for retail price"; cta.href = wa(`Hi Muthwani Farm, what is the retail price of ${what}?`); }
+    } else {
+      price.textContent = "Ask for a wholesale quote";
+      cta.textContent = "Request wholesale quote";
+      cta.href = wa(`Hi Muthwani Farm, I'd like a wholesale quote for ${what}. Quantity needed: `);
+    }
+  }
+  update();
+  return card;
+}
+
+const grid = $("products"), chips = $("chips");
+PRODUCTS.forEach((p) => grid.append(productCard(p)));
+CATS.forEach(([key, label], i) => {
+  const b = mk("button", "", label);
+  b.type = "button";
+  b.setAttribute("aria-pressed", i === 0);
+  b.onclick = () => {
+    chips.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    grid.querySelectorAll(".p-card").forEach((c) => { c.hidden = key !== "all" && c.dataset.cat !== key; });
+  };
+  chips.append(b);
+});
