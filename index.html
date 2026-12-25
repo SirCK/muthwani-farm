@@ -3,1557 +3,503 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muthwani Farm | Pure Organic Food, Grown &amp; Raised in Muthwani</title>
-  <meta name="description" content="Muthwani Farm in Muthwani, Kenya. Pure organic meat, indigenous & fresh vegetables, raw milk & farm eggs. Book a paid farm tour or shop fresh produce online." />
-
-  <!-- Google Fonts: Fraunces (Editorial Serif) & Figtree (Clean UI Sans) -->
+  <title>Muthwani Farm | Organic Farm Produce &amp; Tours</title>
+  <meta name="description" content="Organic fresh foods, guided farm tours, and river-side farm vision from Muthwani Farm in Muthwani, Kenya." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            forest: '#16382a',
-            moss: '#2f6b3a',
-            cream: '#f8f6f0',
-            maize: '#e5a918',
-            sage: '#dde5d8',
-            ink: '#14261b',
+            forest: "#16382a",
+            moss: "#2f6b3a",
+            maize: "#f0b90b",
+            cream: "#f6f8f2",
+            sage: "#d5e0d4"
           },
           fontFamily: {
-            serif: ['Fraunces', 'Georgia', 'serif'],
-            sans: ['Figtree', 'system-ui', 'sans-serif'],
-          },
-          boxShadow: {
-            soft: '0 8px 30px -12px rgba(22, 56, 42, 0.12)',
-            lift: '0 18px 40px -14px rgba(22, 56, 42, 0.2)',
+            display: ["Fraunces", "Georgia", "serif"],
+            sans: ["Figtree", "system-ui", "sans-serif"]
           }
         }
       }
     };
   </script>
-
   <style>
-    :root {
-      --forest: #16382a;
-      --moss: #2f6b3a;
-      --cream: #f8f6f0;
-      --maize: #e5a918;
-      --sage: #dde5d8;
-      --ink: #14261b;
-    }
-
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Figtree', system-ui, sans-serif;
-      background-color: var(--cream);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
-    h1, h2, h3, .font-editorial {
-      font-family: 'Fraunces', Georgia, serif;
-    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
 
-    /* Sticky frosted header transition */
-    .site-header {
-      transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    }
-    .site-header.scrolled {
-      background-color: rgba(248, 246, 240, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--sage);
-      box-shadow: 0 4px 20px rgba(22, 56, 42, 0.06);
-    }
-
-    /* Infinite Marquee Animation */
+    /* Marquee */
+    .marquee-wrap { overflow: hidden; position: relative; }
     .marquee-track {
       display: flex;
+      gap: 1rem;
       width: max-content;
-      animation: marqueeScroll 38s linear infinite;
+      animation: marqueeScroll 32s linear infinite;
     }
-    .marquee-wrapper:hover .marquee-track {
-      animation-play-state: paused;
-    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
     @keyframes marqueeScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Page View Transitions */
-    .view-section {
-      display: none;
-      animation: fadeSlideIn 0.35s ease;
-    }
-    .view-section.active {
-      display: block;
-    }
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cart Drawer Transition */
-    .drawer-backdrop {
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-    .drawer-panel {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Toast Notification */
-    .toast {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-    }
-
-    /* Custom Select Arrow */
-    select.custom-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2316382a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 0.9rem center;
-      padding-right: 2.5rem;
+    /* 5 km delivery ring on Contact card */
+    .radius-ring {
+      width: 170px;
+      height: 170px;
+      border-radius: 9999px;
+      border: 2px dashed rgba(240, 185, 11, 0.85);
+      background: radial-gradient(circle, rgba(240, 185, 11, 0.22) 0%, rgba(47, 107, 58, 0.25) 70%, rgba(22, 56, 42, 0.1) 100%);
+      display: grid;
+      place-items: center;
+      position: relative;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .marquee-track { animation: none; overflow-x: auto; }
-      .view-section.active { animation: none; }
+      .marquee-track { animation: none; flex-wrap: wrap; width: 100%; }
       html { scroll-behavior: auto; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-maize/30 selection:text-forest">
+<body class="bg-cream text-forest font-sans antialiased selection:bg-maize/30 selection:text-forest">
+  <!-- Sticky Navigation Header -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-sage">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <button type="button" data-nav="home" class="flex items-center gap-3 text-left group">
+        <span class="w-10 h-10 rounded-xl bg-forest text-maize grid place-items-center font-display font-extrabold text-lg">M</span>
+        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-forest group-hover:text-moss transition">Muthwani Farm</span>
+      </button>
 
-  <!-- ==================== STICKY NAVIGATION HEADER ==================== -->
-  <header id="siteHeader" class="site-header fixed top-0 inset-x-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sage/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-
-      <!-- Brand Logo -->
-      <a href="#home" data-nav="home" class="flex items-center gap-2.5 group shrink-0">
-        <span class="w-10 h-10 rounded-full bg-forest text-maize flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-          <!-- Leaf SVG Icon -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-          </svg>
-        </span>
-        <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-forest">Muthwani Farm</span>
-      </a>
-
-      <!-- Desktop Menu Links (Exact requested items: Home | Store | Contact Us) -->
-      <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
-        <a href="#home" data-nav="home" class="nav-link text-sm font-semibold tracking-wide text-ink/80 hover:text-forest transition-colors py-1 border-b-2 border-transparent">Home</a>
-        <a href="#store" data-nav="store" class="nav-link text-sm font-semibold tracking-wide text-ink/80 hover:text-forest transition-colors py-1 border-b-2 border-transparent">Store</a>
-        <a href="#contact" data-nav="contact" class="nav-link text-sm font-semibold tracking-wide text-ink/80 hover:text-forest transition-colors py-1 border-b-2 border-transparent">Contact Us</a>
+      <nav aria-label="Main navigation" class="flex items-center gap-5 sm:gap-7 text-sm sm:text-base font-semibold">
+        <button type="button" data-nav="home" class="nav-link py-1 border-b-2 border-maize text-forest">Home</button>
+        <button type="button" data-nav="store" class="nav-link py-1 border-b-2 border-transparent text-forest/75 hover:text-forest">Store</button>
+        <button type="button" data-nav="contact" class="nav-link py-1 border-b-2 border-transparent text-forest/75 hover:text-forest">Contact Us</button>
       </nav>
 
-      <!-- Right Side: Shopping Cart Button + Mobile Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button id="openCartBtn" type="button" aria-label="Open shopping cart" class="relative inline-flex items-center gap-2 bg-forest text-cream hover:bg-moss transition-colors px-3.5 sm:px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="8" cy="21" r="1"></circle>
-            <circle cx="19" cy="21" r="1"></circle>
-            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
-          </svg>
-          <span class="hidden sm:inline">Cart</span>
-          <span id="cartBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-maize text-ink text-xs font-bold">0</span>
-        </button>
-
-        <!-- Mobile Menu Toggle -->
-        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-sage bg-white text-forest hover:bg-sage/40 transition-colors">
-          <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-          <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Nav -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-sage bg-cream px-4 py-4 space-y-2 shadow-lg">
-      <a href="#home" data-nav="home" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-ink hover:bg-sage/50 transition-colors">Home</a>
-      <a href="#store" data-nav="store" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-ink hover:bg-sage/50 transition-colors">Store</a>
-      <a href="#contact" data-nav="contact" class="mobile-nav-link block px-4 py-3 rounded-xl font-semibold text-ink hover:bg-sage/50 transition-colors">Contact Us</a>
+      <button id="cartOpenBtn" type="button" class="inline-flex items-center gap-2.5 bg-forest text-white px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-moss transition">
+        <svg class="w-4 h-4 text-maize" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span>Cart</span>
+        <span id="cartBadge" class="bg-maize text-forest text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT (MULTI-VIEW) ==================== -->
-  <main class="pt-20">
-
-    <!-- ================================================================ -->
-    <!-- VIEW 1: HOME PAGE                                                -->
-    <!-- ================================================================ -->
+  <main>
+    <!-- VIEW 1: HOME -->
     <section id="view-home" class="view-section active" aria-label="Home">
-
-      <!-- Editorial Hero Section (Harvestam style) -->
-      <div class="relative min-h-[82vh] flex items-center overflow-hidden bg-forest">
+      <div class="relative min-h-[76vh] flex items-center overflow-hidden bg-forest text-white">
         <img
           src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=85"
           alt="Lush green organic farmland landscape at sunrise in Muthwani"
-          class="absolute inset-0 w-full h-full object-cover object-center scale-105"
-          onerror="this.style.display='none'"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-45"
         />
-        <!-- Deep Forest Green Editorial Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-r from-forest/95 via-forest/75 to-forest/35"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-forest/80 via-transparent to-transparent"></div>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
-          <div class="max-w-2xl">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-maize text-xs sm:text-sm font-semibold tracking-wide uppercase mb-6">
-              <span class="w-2 h-2 rounded-full bg-maize"></span>
-              Muthwani, Kenya &middot; 100% Organic
-            </span>
-
-            <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] text-cream leading-[1.08] tracking-tight mb-6">
-              Pure Organic Food, Grown &amp; Raised in Muthwani.
-            </h1>
-
-            <p class="text-base sm:text-lg lg:text-xl text-cream/90 leading-relaxed max-w-xl mb-9 font-normal">
-              From indigenous leafy greens and crisp vine vegetables to pasture-raised meats, raw milk, and farm-fresh eggs—honest food for both vegetarians and meat lovers, straight from our fields to your table.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-4">
-              <a href="#store" data-nav="store" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-maize text-ink font-semibold text-base hover:bg-[#f2b82a] transition-all shadow-lg hover:-translate-y-0.5">
-                Shop the Store
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </a>
-              <a href="https://wa.me/254714346767?text=Hi%20Muthwani%20Farm%2C%20I%27d%20like%20to%20book%20a%20farm%20tour." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border-2 border-cream/60 text-cream font-semibold text-base hover:bg-cream hover:text-forest transition-all hover:-translate-y-0.5">
-                Book a Farm Tour
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Infinite Marquee Image Strip (5 distinct photos, hover pause) -->
-      <div class="py-12 bg-cream border-b border-sage overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex items-center justify-between">
-          <p class="text-xs font-semibold uppercase tracking-widest text-moss">From Our Fields &amp; Pastures</p>
-          <p class="text-xs text-ink/60 hidden sm:block">Hover to pause</p>
-        </div>
-
-        <div class="marquee-wrapper overflow-hidden">
-          <div class="marquee-track flex gap-6 pr-6">
-            <!-- Set 1 -->
-            <figure class="w-72 sm:w-80 lg:w-96 shrink-0 group">
-              <div class="h-52 sm:h-60 rounded-2xl overflow-hidden bg-sage shadow-soft relative">
-                <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80" alt="Organic farm landscape" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3 left-4 text-cream text-sm font-semibold">Organic Farmland</figcaption>
-              </div>
-            </figure>
-            <figure class="w-72 sm:w-80 lg:w-96 shrink-0 group">
-              <div class="h-52 sm:h-60 rounded-2xl overflow-hidden bg-sage shadow-soft relative">
-                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80" alt="Fresh leafy greens" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3 left-4 text-cream text-sm font-semibold">Indigenous &amp; Leafy Greens</figcaption>
-              </div>
-            </figure>
-            <figure class="w-72 sm:w-80 lg:w-96 shrink-0 group">
-              <div class="h-52 sm:h-60 rounded-2xl overflow-hidden bg-sage shadow-soft relative">
-                <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=80" alt="Vine-ripened vegetables" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3 left-4 text-cream text-sm font-semibold">Vine Vegetables</figcaption>
-              </div>
-            </figure>
-            <figure class="w-72 sm:w-80 lg:w-96 shrink-0 group">
-              <div class="h-52 sm:h-60 rounded-2xl overflow-hidden bg-sage shadow-soft relative">
-                <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=80" alt="Pasture-raised livestock" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3 left-4 text-cream text-sm font-semibold">Pasture-Raised Livestock</figcaption>
-              </div>
-            </figure>
-            <figure class="w-72 sm:w-80 lg:w-96 shrink-0 group">
-              <div class="h-52 sm:h-60 rounded-2xl overflow-hidden bg-sage shadow-soft relative">
-                <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=80" alt="Fresh harvest produce basket" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3 left-4 text-cream text-sm font-semibold">Daily Fresh Harvest</figcaption>
-              </div>
-            </figure>
-
-            <!-- Set 2 (Duplicate for seamless infinite loop) -->
-            <figure class="w-72 sm:w-80 lg:w-96 shrink-0 group" aria-hidden="true">
-              <div class="h-52 sm:h-60 rounded-2xl overflow-hidden bg-sage shadow-soft relative">
-                <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3 left-4 text-cream text-sm font-semibold">Organic Farmland</figcaption>
-              </div>
-            </figure>
-            <figure class="w-72 sm:w-80 lg:w-96 shrink-0 group" aria-hidden="true">
-              <div class="h-52 sm:h-60 rounded-2xl overflow-hidden bg-sage shadow-soft relative">
-                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3 left-4 text-cream text-sm font-semibold">Indigenous &amp; Leafy Greens</figcaption>
-              </div>
-            </figure>
-            <figure class="w-72 sm:w-80 lg:w-96 shrink-0 group" aria-hidden="true">
-              <div class="h-52 sm:h-60 rounded-2xl overflow-hidden bg-sage shadow-soft relative">
-                <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3 left-4 text-cream text-sm font-semibold">Vine Vegetables</figcaption>
-              </div>
-            </figure>
-            <figure class="w-72 sm:w-80 lg:w-96 shrink-0 group" aria-hidden="true">
-              <div class="h-52 sm:h-60 rounded-2xl overflow-hidden bg-sage shadow-soft relative">
-                <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3 left-4 text-cream text-sm font-semibold">Pasture-Raised Livestock</figcaption>
-              </div>
-            </figure>
-            <figure class="w-72 sm:w-80 lg:w-96 shrink-0 group" aria-hidden="true">
-              <div class="h-52 sm:h-60 rounded-2xl overflow-hidden bg-sage shadow-soft relative">
-                <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=900&q=80" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3 left-4 text-cream text-sm font-semibold">Daily Fresh Harvest</figcaption>
-              </div>
-            </figure>
-          </div>
-        </div>
-      </div>
-
-      <!-- Brand Story & Future Vision ("Rooted by the River") -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <!-- Left Editorial Story -->
-          <div class="lg:col-span-6 space-y-6">
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-moss">Our Philosophy</span>
-            <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-forest leading-tight">
-              Rooted by the River.
-            </h2>
-            <p class="text-base sm:text-lg text-ink/80 leading-relaxed">
-              Set along the fertile banks in Muthwani, Kenya, our farm was founded on a simple promise: grow pure, chemical-free food and raise healthy livestock with respect for the land. Whether you cook with indigenous greens every evening or love pasture-raised meats for weekend gatherings, every harvest starts in living soil.
-            </p>
-            <p class="text-base text-ink/75 leading-relaxed">
-              We harvest early in the morning Sunday through Friday so that what arrives at your kitchen—or what you pick up after walking our fields—still carries the taste of real, sun-ripened freshness.
-            </p>
-            <div class="pt-2 flex items-center gap-8">
-              <div>
-                <p class="font-serif font-bold text-3xl text-forest">100%</p>
-                <p class="text-xs font-semibold uppercase tracking-wider text-moss">Organic Practice</p>
-              </div>
-              <div class="h-10 w-px bg-sage"></div>
-              <div>
-                <p class="font-serif font-bold text-3xl text-forest">6 Days</p>
-                <p class="text-xs font-semibold uppercase tracking-wider text-moss">Sun–Fri Harvest</p>
-              </div>
-              <div class="h-10 w-px bg-sage"></div>
-              <div>
-                <p class="font-serif font-bold text-3xl text-forest">5 km</p>
-                <p class="text-xs font-semibold uppercase tracking-wider text-moss">Free Delivery</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Stacked Cards: Future Vision + Farm Tours -->
-          <div class="lg:col-span-6 grid gap-6">
-            <!-- Future Vision Card -->
-            <div class="bg-white border border-sage rounded-3xl p-7 sm:p-8 shadow-soft">
-              <div class="flex items-start justify-between gap-4 mb-3">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage/60 text-forest text-xs font-bold uppercase tracking-wide">
-                  Future Vision
-                </span>
-                <span class="w-10 h-10 rounded-full bg-cream border border-sage flex items-center justify-center text-moss shrink-0">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"></path><path d="M20 12v8H4v-8"></path><path d="m4 12 8-8 8 8"></path></svg>
-                </span>
-              </div>
-              <h3 class="font-serif font-bold text-2xl text-forest mb-2.5">A Riverside Eco-Hotel</h3>
-              <p class="text-sm sm:text-base text-ink/75 leading-relaxed">
-                Because Muthwani Farm sits near the river, our long-term dream is to build a serene riverside hotel once the remaining acreage is acquired—offering farm-to-table dining, tranquil nature stays, and direct access to the organic gardens.
-              </p>
-            </div>
-
-            <!-- Paid Farm Tours Card -->
-            <div class="bg-forest text-cream rounded-3xl p-7 sm:p-8 shadow-lift">
-              <div class="flex items-start justify-between gap-4 mb-3">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-maize text-xs font-bold uppercase tracking-wide">
-                  Visit Us &middot; Guided Experience
-                </span>
-                <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-maize shrink-0">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-                </span>
-              </div>
-              <h3 class="font-serif font-bold text-2xl text-cream mb-2.5">Guided Farm Tours</h3>
-              <p class="text-sm sm:text-base text-cream/85 leading-relaxed mb-6">
-                Curious to see where your food comes from? Book a guided tour of Muthwani Farm for a small fee. Walk through our organic beds, meet our livestock, learn our methods, and purchase fresh produce directly on-site.
-              </p>
-              <a href="https://wa.me/254700000000?text=Hi%20Muthwani%20Farm%2C%20I%27d%20like%20to%20book%20a%20guided%20farm%20tour." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-maize text-ink font-semibold text-sm hover:bg-[#f2b82a] transition-colors">
-                Book a Tour on WhatsApp
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Shop by Category Preview (3 large editorial cards) -->
-      <div class="bg-white border-y border-sage py-20 lg:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-            <div>
-              <span class="inline-block text-xs font-bold uppercase tracking-widest text-moss mb-2">Shop by Category</span>
-              <h2 class="font-serif font-bold text-3xl sm:text-4xl text-forest">Fresh Harvest, Sorted for You</h2>
-            </div>
-            <a href="#store" data-nav="store" class="text-sm font-semibold text-forest hover:text-moss inline-flex items-center gap-1.5 border-b border-forest/30 hover:border-moss pb-0.5 self-start sm:self-auto">
-              View All Products
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </a>
-          </div>
-
-          <div class="grid md:grid-cols-3 gap-7">
-            <!-- Meat Card -->
-            <button type="button" data-open-category="Meat" class="group text-left bg-cream rounded-3xl overflow-hidden border border-sage shadow-soft hover:shadow-lift transition-all hover:-translate-y-1">
-              <div class="h-64 overflow-hidden bg-sage relative">
-                <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=900&q=80" alt="Pasture-raised organic meats" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent"></div>
-                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/90 text-forest text-xs font-bold uppercase tracking-wide">Pasture-Raised</span>
-              </div>
-              <div class="p-6 sm:p-7">
-                <h3 class="font-serif font-bold text-2xl text-forest mb-2">Meat</h3>
-                <p class="text-sm text-ink/75 leading-relaxed mb-4">Pasture-raised goat meat (mbuzi), grass-fed beef, kienyeji chicken, free-range pork &amp; fresh tilapia fish.</p>
-                <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-moss group-hover:text-forest">
-                  Browse Meat
-                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </span>
-              </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-20">
+          <p class="inline-block bg-maize/20 text-maize border border-maize/40 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-5">
+            Muthwani &bull; River-Side Organic Farm
+          </p>
+          <h1 class="font-display font-extrabold text-4xl sm:text-6xl leading-tight max-w-3xl">
+            Pure farm food, guided tours, and future river-side hospitality.
+          </h1>
+          <p class="mt-5 text-lg text-white/90 max-w-2xl">
+            Fresh organic meats, vegetables, milk, and farm staples for vegetarians and meat lovers—plus guided farm tours where you can see where your food is raised.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3.5">
+            <button type="button" data-nav="store" class="bg-maize text-forest font-bold px-6 py-3.5 rounded-full hover:bg-amber-300 transition">
+              Shop the Store
             </button>
-
-            <!-- Vegetables Card -->
-            <button type="button" data-open-category="Vegetables" class="group text-left bg-cream rounded-3xl overflow-hidden border border-sage shadow-soft hover:shadow-lift transition-all hover:-translate-y-1">
-              <div class="h-64 overflow-hidden bg-sage relative">
-                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80" alt="Fresh organic vegetables" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent"></div>
-                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/90 text-forest text-xs font-bold uppercase tracking-wide">Sun-Ripened</span>
-              </div>
-              <div class="p-6 sm:p-7">
-                <h3 class="font-serif font-bold text-2xl text-forest mb-2">Vegetables</h3>
-                <p class="text-sm text-ink/75 leading-relaxed mb-4">Indigenous greens, salad greens, vine vegetables, culinary herbs, brassicas, legumes &amp; roots.</p>
-                <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-moss group-hover:text-forest">
-                  Browse Vegetables
-                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </span>
-              </div>
-            </button>
-
-            <!-- Milk & Eggs Card -->
-            <button type="button" data-open-category="Milk & Eggs" class="group text-left bg-cream rounded-3xl overflow-hidden border border-sage shadow-soft hover:shadow-lift transition-all hover:-translate-y-1">
-              <div class="h-64 overflow-hidden bg-sage relative">
-                <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=900&q=80" alt="Raw organic milk and farm-fresh eggs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent"></div>
-                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-cream/90 text-forest text-xs font-bold uppercase tracking-wide">Daily Fresh</span>
-              </div>
-              <div class="p-6 sm:p-7">
-                <h3 class="font-serif font-bold text-2xl text-forest mb-2">Milk &amp; Eggs</h3>
-                <p class="text-sm text-ink/75 leading-relaxed mb-4">Creamy raw organic milk and free-range kienyeji eggs collected fresh every morning from our hens.</p>
-                <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-moss group-hover:text-forest">
-                  Browse Milk &amp; Eggs
-                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </span>
-              </div>
+            <button type="button" data-nav="contact" class="border border-white/60 text-white font-semibold px-6 py-3.5 rounded-full hover:bg-white/10 transition">
+              Book a Farm Tour
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Why Muthwani Farm Strip (3 Pillars) -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="grid md:grid-cols-3 gap-8">
-          <div class="flex gap-4">
-            <span class="w-12 h-12 rounded-2xl bg-forest text-maize flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            </span>
-            <div>
-              <h3 class="font-serif font-bold text-xl text-forest mb-1.5">100% Organic &amp; Ethical</h3>
-              <p class="text-sm text-ink/75 leading-relaxed">Zero synthetic pesticides, growth hormones, or shortcuts. Just honest soil, clean water, and humane livestock care.</p>
-            </div>
-          </div>
-          <div class="flex gap-4">
-            <span class="w-12 h-12 rounded-2xl bg-forest text-maize flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            </span>
-            <div>
-              <h3 class="font-serif font-bold text-xl text-forest mb-1.5">Same-Day Harvest &amp; Delivery</h3>
-              <p class="text-sm text-ink/75 leading-relaxed">Picked at dawn and packed fresh for Sunday–Friday deliveries. Free delivery within 5 km of the farm.</p>
-            </div>
-          </div>
-          <div class="flex gap-4">
-            <span class="w-12 h-12 rounded-2xl bg-forest text-maize flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-            </span>
-            <div>
-              <h3 class="font-serif font-bold text-xl text-forest mb-1.5">Farm-to-Table Transparency</h3>
-              <p class="text-sm text-ink/75 leading-relaxed">Don't just take our word for it—book a farm tour, walk our riverside plots, and buy straight from the source.</p>
-            </div>
-          </div>
+      <!-- 5-Image Marquee -->
+      <div class="py-10 bg-white border-y border-sage">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-4 flex items-center justify-between">
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-forest">From the Muthwani Landscape</h2>
+          <span class="text-xs sm:text-sm text-forest/65">Hover to pause</span>
         </div>
+        <div class="marquee-wrap">
+          <div id="marqueeTrack" class="marquee-track"></div>
+        </div>
+      </div>
+
+      <!-- Story, Future Hotel Vision & Tours -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid md:grid-cols-3 gap-6">
+        <article class="bg-white rounded-2xl p-6 border border-sage">
+          <p class="text-xs font-bold uppercase tracking-wider text-moss">Rooted by the River</p>
+          <h3 class="font-display font-bold text-2xl mt-2">Traceable Harvest</h3>
+          <p class="mt-3 text-forest/80 text-sm leading-relaxed">
+            Harvested and prepared with care in Muthwani for households, chefs, and bulk buyers who want honest ingredients.
+          </p>
+        </article>
+        <article class="bg-white rounded-2xl p-6 border border-sage">
+          <p class="text-xs font-bold uppercase tracking-wider text-moss">Guided Visits</p>
+          <h3 class="font-display font-bold text-2xl mt-2">Farm Tours at a Fee</h3>
+          <p class="mt-3 text-forest/80 text-sm leading-relaxed">
+            Walk the pastures, orchards, and river bank with our team, then shop directly from the harvest before heading home.
+          </p>
+        </article>
+        <article class="bg-white rounded-2xl p-6 border border-sage">
+          <p class="text-xs font-bold uppercase tracking-wider text-moss">Future Vision</p>
+          <h3 class="font-display font-bold text-2xl mt-2">River-Side Hotel</h3>
+          <p class="mt-3 text-forest/80 text-sm leading-relaxed">
+            As neighboring acreage is acquired along the river, Muthwani Farm plans to expand into a calm farm-to-table hotel retreat.
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- ================================================================ -->
-    <!-- VIEW 2: STORE PAGE                                               -->
-    <!-- ================================================================ -->
+    <!-- VIEW 2: STORE -->
     <section id="view-store" class="view-section" aria-label="Store">
-      <!-- Store Header Banner -->
-      <div class="bg-forest text-cream py-14 sm:py-16 border-b border-sage/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="max-w-2xl mb-8">
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-maize mb-2">Muthwani Farm Store</span>
-            <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-cream mb-3">Fresh from Muthwani</h1>
-            <p class="text-cream/85 text-base sm:text-lg">Browse our organic harvest by category, choose retail or wholesale, and add items to your cart for fast WhatsApp checkout.</p>
-          </div>
-
-          <!-- Search + Prominent Category Drop-Down Menu -->
-          <div class="grid sm:grid-cols-12 gap-4 bg-white/10 backdrop-blur-sm p-3 rounded-2xl border border-white/15">
-            <div class="sm:col-span-6 relative">
-              <label for="storeSearch" class="sr-only">Search produce</label>
-              <svg class="w-5 h-5 text-ink/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-              <input id="storeSearch" type="search" placeholder="Search goat meat, managu, tomatoes, eggs..." class="w-full h-12 pl-11 pr-4 rounded-xl bg-cream text-ink placeholder:text-ink/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-maize" />
-            </div>
-            <div class="sm:col-span-6">
-              <label for="categoryDropdown" class="sr-only">Filter by category</label>
-              <select id="categoryDropdown" class="custom-select w-full h-12 px-4 rounded-xl bg-cream text-ink text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-maize cursor-pointer">
-                <option value="all">All Categories</option>
-                <optgroup label="Meat">
-                  <option value="cat:Meat">Meat (All Meat)</option>
-                  <option value="sub:Goat Meat">&nbsp;&nbsp;• Goat Meat</option>
-                  <option value="sub:Beef">&nbsp;&nbsp;• Beef</option>
-                  <option value="sub:Chicken Meat">&nbsp;&nbsp;• Chicken Meat</option>
-                  <option value="sub:Pork">&nbsp;&nbsp;• Pork</option>
-                  <option value="sub:Fish">&nbsp;&nbsp;• Fish</option>
-                </optgroup>
-                <optgroup label="Vegetables">
-                  <option value="cat:Vegetables">Vegetables (All Vegetables)</option>
-                  <option value="sub:Indigenous & Traditional Leafy Greens">&nbsp;&nbsp;• Indigenous &amp; Traditional Leafy Greens</option>
-                  <option value="sub:Common Leafy & Salad Greens">&nbsp;&nbsp;• Common Leafy &amp; Salad Greens</option>
-                  <option value="sub:Vine Vegetables">&nbsp;&nbsp;• Vine Vegetables</option>
-                  <option value="sub:Culinary Herbs">&nbsp;&nbsp;• Culinary Herbs</option>
-                  <option value="sub:Brassicas & Legumes">&nbsp;&nbsp;• Brassicas &amp; Legumes</option>
-                  <option value="sub:Roots & Tubers">&nbsp;&nbsp;• Roots &amp; Tubers</option>
-                </optgroup>
-                <optgroup label="Dairy & Eggs">
-                  <option value="cat:Milk & Eggs">Milk &amp; Eggs</option>
-                </optgroup>
-              </select>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Filter Pills + Product Grid -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <div id="quickFilterPills" class="flex flex-wrap gap-2" role="group" aria-label="Quick category filters">
-            <button type="button" data-pill="all" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold border border-forest bg-forest text-cream transition-colors">All</button>
-            <button type="button" data-pill="cat:Meat" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold border border-sage bg-white text-ink hover:border-forest transition-colors">Meat</button>
-            <button type="button" data-pill="cat:Vegetables" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold border border-sage bg-white text-ink hover:border-forest transition-colors">Vegetables</button>
-            <button type="button" data-pill="cat:Milk & Eggs" class="pill-btn px-4 py-2 rounded-full text-sm font-semibold border border-sage bg-white text-ink hover:border-forest transition-colors">Milk &amp; Eggs</button>
-          </div>
-          <p id="productCount" class="text-sm font-medium text-ink/65">Showing 0 products</p>
-        </div>
-
-        <!-- Product Thumbnail Grid (3-4 columns responsive) -->
-        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
-
-        <!-- Empty Search State -->
-        <div id="emptyStoreState" class="hidden text-center py-20 bg-white border border-sage rounded-3xl">
-          <p class="font-serif font-bold text-2xl text-forest mb-2">No produce matched your search</p>
-          <p class="text-ink/70 text-sm mb-6">Try clearing your search or choosing another category from the dropdown.</p>
-          <button type="button" id="resetStoreFiltersBtn" class="px-6 py-2.5 rounded-full bg-forest text-cream text-sm font-semibold hover:bg-moss transition-colors">Reset Filters</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================ -->
-    <!-- VIEW 3: CONTACT US PAGE                                          -->
-    <!-- ================================================================ -->
-    <section id="view-contact" class="view-section" aria-label="Contact Us">
-      <div class="bg-forest text-cream py-14 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <span class="inline-block text-xs font-bold uppercase tracking-widest text-maize mb-2">Get in Touch</span>
-          <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl text-cream mb-3">Contact Muthwani Farm</h1>
-          <p class="text-cream/85 text-base sm:text-lg max-w-2xl">Order fresh produce, inquire about wholesale supply, or book a paid guided tour of our riverside farm.</p>
-        </div>
-      </div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 space-y-12">
-        <div class="grid lg:grid-cols-12 gap-10">
-          <!-- Left: Contact Details -->
-          <div class="lg:col-span-5 space-y-6">
-            <div class="bg-white border border-sage rounded-3xl p-7 shadow-soft space-y-6">
-              <div>
-                <h2 class="font-serif font-bold text-2xl text-forest mb-4">Farm Details</h2>
-                <ul class="space-y-4 text-sm text-ink/85">
-                  <li class="flex items-start gap-3">
-                    <span class="w-9 h-9 rounded-full bg-sage/50 text-forest flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    </span>
-                    <div>
-                      <strong class="block text-forest">Location</strong>
-                      Muthwani Farm, Muthwani, Kenya
-                    </div>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span class="w-9 h-9 rounded-full bg-sage/50 text-forest flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                    </span>
-                    <div>
-                      <strong class="block text-forest">Operating Hours</strong>
-                      Sunday to Friday, 8:00 AM – 6:00 PM<br />
-                      <span class="text-ink/60">Closed on Saturdays</span>
-                    </div>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <span class="w-9 h-9 rounded-full bg-sage/50 text-forest flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-                    </span>
-                    <div>
-                      <strong class="block text-forest">Paid Farm Tours</strong>
-                      Guided walks are available Sunday to Friday by prior booking. See our fields, meet the livestock, and buy fresh produce straight from the farm.
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="pt-5 border-t border-sage">
-                <h3 class="font-serif font-bold text-lg text-forest mb-2">Delivery Policy</h3>
-                <p class="text-sm text-ink/75 leading-relaxed mb-5">
-                  We deliver fresh Sunday to Friday (orders taken 8 AM – 6 PM). Enjoy <strong>free delivery within 5 km</strong> of Muthwani Farm on qualifying orders. Beyond 5 km, we confirm the delivery fee on WhatsApp before dispatch.
-                </p>
-                <a href="https://wa.me/254700000000?text=Hi%20Muthwani%20Farm%2C%20I%20have%20a%20question." target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] text-white font-semibold text-sm hover:brightness-95 transition-all shadow-sm">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.74-.86.94-1.15.2-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
-                  Direct WhatsApp Chat
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Interactive Contact & Farm Tour Inquiry Form -->
-          <div class="lg:col-span-7">
-            <form id="contactForm" class="bg-white border border-sage rounded-3xl p-7 sm:p-9 shadow-soft space-y-5">
-              <div>
-                <h2 class="font-serif font-bold text-2xl text-forest mb-1">Send an Inquiry</h2>
-                <p class="text-sm text-ink/70">Fill in the details below and we'll open a ready-to-send WhatsApp message to our farm team.</p>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label for="cName" class="block text-sm font-semibold text-forest mb-1.5">Full Name *</label>
-                  <input id="cName" type="text" required placeholder="e.g. Amina Wanjiku" class="w-full h-12 px-4 rounded-xl border border-sage bg-cream/60 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-maize focus:border-transparent" />
-                </div>
-                <div>
-                  <label for="cContact" class="block text-sm font-semibold text-forest mb-1.5">Phone or Email *</label>
-                  <input id="cContact" type="text" required placeholder="07XX XXX XXX or email" class="w-full h-12 px-4 rounded-xl border border-sage bg-cream/60 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-maize focus:border-transparent" />
-                </div>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label for="cType" class="block text-sm font-semibold text-forest mb-1.5">Inquiry Type</label>
-                  <select id="cType" class="custom-select w-full h-12 px-4 rounded-xl border border-sage bg-cream/60 text-ink text-sm font-medium focus:outline-none focus:ring-2 focus:ring-maize focus:border-transparent cursor-pointer">
-                    <option value="General Inquiry">General Inquiry</option>
-                    <option value="Book a Farm Tour">Book a Farm Tour</option>
-                    <option value="Wholesale Order">Wholesale Order</option>
-                    <option value="Future Riverside Hotel Updates">Future Riverside Hotel Updates</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="cDate" class="block text-sm font-semibold text-forest mb-1.5">Preferred Date (Optional)</label>
-                  <input id="cDate" type="date" class="w-full h-12 px-4 rounded-xl border border-sage bg-cream/60 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-maize focus:border-transparent" />
-                </div>
-              </div>
-
-              <div>
-                <label for="cMessage" class="block text-sm font-semibold text-forest mb-1.5">Message *</label>
-                <textarea id="cMessage" rows="4" required placeholder="Tell us what produce you're looking for, how many visitors for a tour, or any questions..." class="w-full p-4 rounded-xl border border-sage bg-cream/60 text-ink text-sm focus:outline-none focus:ring-2 focus:ring-maize focus:border-transparent resize-y"></textarea>
-              </div>
-
-              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-forest text-cream font-semibold text-sm hover:bg-moss transition-colors shadow-sm">
-                Send Inquiry via WhatsApp
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <!-- Embedded Visual Google Maps Card -->
-        <div class="bg-white border border-sage rounded-3xl overflow-hidden shadow-soft grid md:grid-cols-12 items-center">
-          <div class="md:col-span-5 p-8 sm:p-10 space-y-4">
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-moss">Find Us</span>
-            <h3 class="font-serif font-bold text-2xl sm:text-3xl text-forest">Visit Muthwani Farm</h3>
-            <p class="text-sm text-ink/75 leading-relaxed">
-              Located in Muthwani near the river. Tap below to open exact directions in Google Maps.
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-moss">Organic Storefront</p>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Fresh Farm Catalogue</h1>
+            <p class="mt-2 text-forest/75 max-w-2xl">
+              Use the category dropdown to jump straight to Meat, Vegetables, or Milk &amp; Eggs, then add items to your cart for WhatsApp checkout.
             </p>
-            <p class="text-xs font-mono text-ink/60">Coordinates: -1.4070797, 37.170786</p>
-            <a href="https://www.google.com/maps/place/muthwani/@-1.4074355,37.165693,2256m/data=!3m1!1e3!4m6!3m5!1s0x182f797654e4dce9:0xb9eaac94858ef178!8m2!3d-1.4070797!4d37.170786" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-maize text-ink font-semibold text-sm hover:bg-[#f2b82a] transition-colors">
-              Open in Google Maps
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            </a>
           </div>
-          <div class="md:col-span-7 h-72 md:h-96 bg-sage relative">
-            <iframe
-              title="Muthwani Farm Location Map"
-              src="https://maps.google.com/maps?q=-1.4070797,37.170786&z=14&output=embed"
-              class="w-full h-full border-0"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
+          <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+            <label class="sr-only" for="categoryDropdown">Filter by category</label>
+            <select id="categoryDropdown" class="bg-white border border-sage rounded-xl px-4 py-3 text-sm font-semibold text-forest focus:outline-none focus:ring-2 focus:ring-maize">
+              <option value="all">All Categories</option>
+              <optgroup label="Meat">
+                <option value="meat:Goat meat">Meat — Goat meat</option>
+                <option value="meat:Beef">Meat — Beef</option>
+                <option value="meat:Chicken meat">Meat — Chicken meat</option>
+                <option value="meat:Pork">Meat — Pork</option>
+                <option value="meat:Fish">Meat — Fish</option>
+              </optgroup>
+              <optgroup label="Vegetables">
+                <option value="veg:Indigenous & Traditional Leafy Greens">Vegetables — Indigenous &amp; Traditional Leafy Greens</option>
+                <option value="veg:Common Leafy & Salad Greens">Vegetables — Common Leafy &amp; Salad Greens</option>
+                <option value="veg:Vine Vegetables">Vegetables — Vine Vegetables</option>
+                <option value="veg:Culinary Herbs">Vegetables — Culinary Herbs</option>
+                <option value="veg:Brassicas & Legumes">Vegetables — Brassicas &amp; Legumes</option>
+                <option value="veg:Roots & Tubers">Vegetables — Roots &amp; Tubers</option>
+              </optgroup>
+              <optgroup label="Milk & Eggs">
+                <option value="dairy:Milk & Eggs">Milk &amp; Eggs</option>
+              </optgroup>
+            </select>
+            <label class="sr-only" for="storeSearch">Search produce</label>
+            <input id="storeSearch" type="search" placeholder="Search items (e.g. goat, managu, milk)..." class="bg-white border border-sage rounded-xl px-4 py-3 text-sm text-forest min-w-[240px] focus:outline-none focus:ring-2 focus:ring-maize" />
+          </div>
+        </div>
+
+        <div id="storeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CONTACT US -->
+    <section id="view-contact" class="view-section" aria-label="Contact Us">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-moss">Visits, Orders &amp; Inquiries</p>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl mt-1">Contact Muthwani Farm</h1>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-sage space-y-4">
+            <h2 class="font-display font-bold text-2xl">Farm Hours &amp; Delivery</h2>
+            <p class="text-sm text-forest/80"><strong>Delivery days:</strong> Sunday to Friday (rest on Saturdays).</p>
+            <p class="text-sm text-forest/80"><strong>Order &amp; tour window:</strong> 8:00 AM – 6:00 PM EAT.</p>
+            <p class="text-sm text-forest/80"><strong>Local delivery:</strong> Complimentary within 5 km of the farm on qualifying orders; beyond 5 km is quoted before confirmation.</p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a id="directWaBtn" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center bg-[#25d366] text-white font-semibold px-5 py-3 rounded-full hover:brightness-95 transition">
+                Direct WhatsApp Chat
+              </a>
+            </div>
+          </div>
+
+          <form id="inquiryForm" class="bg-white rounded-2xl p-6 sm:p-8 border border-sage space-y-4">
+            <h2 class="font-display font-bold text-2xl">Book a Tour or Send Inquiry</h2>
+            <div>
+              <label for="inqName" class="block text-sm font-semibold mb-1">Your name</label>
+              <input id="inqName" type="text" required placeholder="e.g. Caleb" class="w-full border border-sage rounded-xl px-4 py-2.5 text-sm" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inqType" class="block text-sm font-semibold mb-1">Topic</label>
+                <select id="inqType" class="w-full border border-sage rounded-xl px-4 py-2.5 text-sm bg-white">
+                  <option value="Guided Farm Tour">Guided Farm Tour</option>
+                  <option value="Bulk / Wholesale Order">Bulk / Wholesale Order</option>
+                  <option value="River-Side Hotel / Land Inquiry">River-Side Hotel / Land Inquiry</option>
+                </select>
+              </div>
+              <div>
+                <label for="inqGuests" class="block text-sm font-semibold mb-1">Guests / Notes</label>
+                <input id="inqGuests" type="text" placeholder="e.g. 4 visitors, Saturday morning" class="w-full border border-sage rounded-xl px-4 py-2.5 text-sm" />
+              </div>
+            </div>
+            <button type="submit" class="bg-forest text-white font-semibold px-6 py-3 rounded-full hover:bg-moss transition">
+              Send Inquiry via WhatsApp
+            </button>
+          </form>
+        </div>
+
+        <!-- Shields-safe Location Card (replaces third-party iframe) -->
+        <div class="bg-white rounded-2xl border border-sage overflow-hidden grid md:grid-cols-2">
+          <div class="p-6 sm:p-8 flex flex-col justify-center">
+            <p class="text-xs font-bold uppercase tracking-wider text-moss">Find Us</p>
+            <h2 class="font-display font-extrabold text-3xl mt-1">Visit Muthwani Farm</h2>
+            <p class="mt-3 text-sm text-forest/80 leading-relaxed">
+              Located in Muthwani near the river. Embedded map frames are omitted so privacy browsers with Shields active never show broken-frame icons.
+            </p>
+            <p class="mt-4 text-xs font-mono text-forest/70">Coordinates: -1.4070797, 37.170786</p>
+            <div class="mt-6">
+              <a
+                href="https://www.google.com/maps/place/muthwani/@-1.4074355,37.165693,2256m/data=!3m1!1e3!4m6!3m5!1s0x182f797654e4dce9:0xb9eaac94858ef178!8m2!3d-1.4070797!4d37.170786!16s%2Fg%2F11b6_cbk76"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 bg-maize text-forest font-bold px-5 py-3 rounded-full hover:bg-amber-300 transition"
+              >
+                Open in Google Maps &nearr;
+              </a>
+            </div>
+          </div>
+          <div class="bg-forest text-white p-8 flex flex-col items-center justify-center min-h-[260px]">
+            <div class="radius-ring">
+              <div class="text-center">
+                <span class="block text-xs uppercase tracking-widest text-maize font-bold">5 km Zone</span>
+                <span class="font-display font-bold text-lg">Muthwani</span>
+              </div>
+            </div>
+            <p class="mt-4 text-xs text-white/75 text-center max-w-xs">
+              Morning harvest dispatch &amp; on-site farm tour check-in point.
+            </p>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-forest text-cream/90 pt-14 pb-10 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-        <div class="lg:col-span-2 space-y-4">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-full bg-maize text-ink flex items-center justify-center">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
-            </span>
-            <span class="font-serif font-bold text-2xl text-cream">Muthwani Farm</span>
-          </div>
-          <p class="text-sm text-cream/75 max-w-md leading-relaxed">
-            Organic farm produce for vegetarians and meat lovers—grown and raised by the river in Muthwani, Kenya. Farm tours available by booking.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="font-serif font-semibold text-lg text-cream mb-3">Quick Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="#home" data-nav="home" class="hover:text-maize transition-colors">Home</a></li>
-            <li><a href="#store" data-nav="store" class="hover:text-maize transition-colors">Store</a></li>
-            <li><a href="#contact" data-nav="contact" class="hover:text-maize transition-colors">Contact Us</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="font-serif font-semibold text-lg text-cream mb-3">Hours &amp; Orders</h4>
-          <ul class="space-y-2 text-sm text-cream/80">
-            <li>Sun – Fri: 8:00 AM – 6:00 PM</li>
-            <li>Saturday: Closed</li>
-            <li>
-              <a href="https://wa.me/254700000000?text=Hi%20Muthwani%20Farm%2C%20I%27d%20like%20to%20order." target="_blank" rel="noopener" class="text-maize font-semibold hover:underline">Order on WhatsApp</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60">
-        <p>&copy; <span id="footerYear"></span> Muthwani Farm. All rights reserved.</p>
-        <p>Muthwani, Kenya</p>
-      </div>
+  <!-- Slide-out Cart Drawer -->
+  <div id="cartBackdrop" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+  <aside id="cartDrawer" aria-label="Shopping cart" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-sage flex items-center justify-between">
+      <h2 class="font-display font-bold text-xl">Your Farm Basket</h2>
+      <button id="cartCloseBtn" type="button" class="text-sm font-semibold px-3 py-1.5 rounded-lg bg-cream hover:bg-sage">Close</button>
     </div>
-  </footer>
-
-  <!-- ==================== SLIDE-OUT SHOPPING CART DRAWER ==================== -->
-  <div id="cartBackdrop" class="drawer-backdrop fixed inset-0 z-50 bg-forest/50 backdrop-blur-sm opacity-0 invisible" aria-hidden="true"></div>
-
-  <aside id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping Cart" class="drawer-panel fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl flex flex-col translate-x-full">
-    <!-- Drawer Header -->
-    <div class="px-6 py-5 bg-forest text-cream flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <h2 class="font-serif font-bold text-xl">Your Basket</h2>
-        <span id="drawerCount" class="text-xs font-bold px-2 py-0.5 rounded-full bg-maize text-ink">0</span>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-sage bg-cream space-y-3">
+      <div class="flex items-center justify-between font-bold text-lg">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">KES 0</span>
       </div>
-      <button id="closeCartBtn" type="button" aria-label="Close cart" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-      </button>
-    </div>
-
-    <!-- Cart Items Scroll Area -->
-    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
-      <!-- Populated dynamically via JS -->
-    </div>
-
-    <!-- Drawer Footer (Totals + Customer Inputs + WhatsApp Checkout) -->
-    <div id="cartFooter" class="hidden border-t border-sage bg-white p-6 space-y-4">
-      <div class="flex items-center justify-between text-base">
-        <span class="font-semibold text-ink/75">Subtotal</span>
-        <span id="cartSubtotal" class="font-serif font-bold text-2xl text-forest">KES 0</span>
-      </div>
-
-      <div class="space-y-3">
-        <input id="cartCustName" type="text" placeholder="Your Name (e.g. Amina)" class="w-full h-11 px-3.5 rounded-xl border border-sage bg-cream/60 text-sm focus:outline-none focus:ring-2 focus:ring-maize" />
-        <input id="cartCustLocation" type="text" placeholder="Delivery Location (estate, road, landmark)" class="w-full h-11 px-3.5 rounded-xl border border-sage bg-cream/60 text-sm focus:outline-none focus:ring-2 focus:ring-maize" />
-      </div>
-
-      <button id="checkoutWhatsAppBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#25D366] text-white font-semibold text-sm hover:brightness-95 transition-all shadow-sm">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.74-.86.94-1.15.2-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+      <input id="cartName" type="text" placeholder="Your name" class="w-full border border-sage rounded-xl px-3.5 py-2 text-sm bg-white" />
+      <input id="cartLocation" type="text" placeholder="Delivery estate / landmark" class="w-full border border-sage rounded-xl px-3.5 py-2 text-sm bg-white" />
+      <a id="checkoutWaBtn" href="#" target="_blank" rel="noopener" class="block w-full text-center bg-forest text-white font-bold py-3 rounded-full hover:bg-moss transition">
         Checkout on WhatsApp
-      </button>
-      <p class="text-[11px] text-center text-ink/55">Free delivery within 5 km of Muthwani Farm. Terms apply.</p>
+      </a>
     </div>
   </aside>
 
-  <!-- Toast Feedback -->
-  <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 z-50 bg-forest text-cream px-5 py-3 rounded-full shadow-xl text-sm font-semibold flex items-center gap-2 pointer-events-none">
-    <span class="w-2 h-2 rounded-full bg-maize"></span>
-    <span id="toastText">Added to cart</span>
-  </div>
+  <footer class="bg-forest text-white py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <p class="font-display font-bold text-lg">Muthwani Farm</p>
+      <p class="text-white/75">Organic farm foods &bull; Guided tours &bull; Muthwani, Kenya</p>
+      <p class="text-white/60">&copy; <span id="year"></span> Muthwani Farm</p>
+    </div>
+  </footer>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    (function () {
-      const WHATSAPP_NUMBER = '254700000000';
-      const formatKES = (n) => 'KES ' + Number(n).toLocaleString('en-KE');
-      const buildWAUrl = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    const WHATSAPP = "254700000000";
+    const waUrl = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+    const kes = (n) => `KES ${Number(n).toLocaleString("en-KE")}`;
 
-      // Rich Product Catalogue across ALL requested categories & subcategories
-      const PRODUCTS = [
-        // MEAT
-        {
-          id: 'goat-meat',
-          name: 'Organic Goat Meat (Mbuzi)',
-          category: 'Meat',
-          subcategory: 'Goat Meat',
-          price: 850,
-          unit: 'per kg',
-          wholesaleNote: 'Wholesale from 10 kg',
-          desc: 'Tender, pasture-raised Muthwani mbuzi—ideal for nyama choma or slow stews.',
-          img: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'grass-fed-beef',
-          name: 'Grass-Fed Beef',
-          category: 'Meat',
-          subcategory: 'Beef',
-          price: 780,
-          unit: 'per kg',
-          wholesaleNote: 'Wholesale from 10 kg',
-          desc: 'Clean, naturally marbled grass-fed beef cuts with zero added hormones.',
-          img: 'https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'kienyeji-chicken',
-          name: 'Kienyeji Chicken Meat',
-          category: 'Meat',
-          subcategory: 'Chicken Meat',
-          price: 950,
-          unit: 'per whole bird (~1.5 kg)',
-          wholesaleNote: 'Wholesale from 5 birds',
-          desc: 'Free-range indigenous chicken raised on organic grains and pasture.',
-          img: 'https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'free-range-pork',
-          name: 'Free-Range Pork',
-          category: 'Meat',
-          subcategory: 'Pork',
-          price: 680,
-          unit: 'per kg',
-          wholesaleNote: 'Wholesale from 10 kg',
-          desc: 'Flavorful, ethically raised farm pork cuts trimmed fresh to order.',
-          img: 'https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'fresh-tilapia',
-          name: 'Fresh Tilapia Fish',
-          category: 'Meat',
-          subcategory: 'Fish',
-          price: 550,
-          unit: 'per kg',
-          wholesaleNote: 'Wholesale from 10 kg',
-          desc: 'Fresh, clean tilapia ready for frying, grilling, or coconut curry.',
-          img: 'https://images.unsplash.com/photo-1534948216015-843149f72be3?auto=format&fit=crop&w=700&q=80'
-        },
+    // 5 Marquee Images
+    const MARQUEE_IMAGES = [
+      { src: "https://images.unsplash.com/photo-1500937359365-8b5a6926c592?auto=format&fit=crop&w=900&q=80", label: "Muthwani Fields" },
+      { src: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80", label: "Fresh Vegetables" },
+      { src: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=900&q=80", label: "Farm Cuts" },
+      { src: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=900&q=80", label: "Fresh Milk & Eggs" },
+      { src: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80", label: "Harvest Basket" }
+    ];
 
-        // INDIGENOUS & TRADITIONAL LEAFY GREENS
-        {
-          id: 'managu',
-          name: 'Managu (African Nightshade)',
-          category: 'Vegetables',
-          subcategory: 'Indigenous & Traditional Leafy Greens',
-          price: 80,
-          unit: 'per bunch',
-          wholesaleNote: 'Crate/bundle pricing available',
-          desc: 'Nutrient-rich organic managu harvested early morning for peak flavor.',
-          img: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'terere',
-          name: 'Terere (Amaranth)',
-          category: 'Vegetables',
-          subcategory: 'Indigenous & Traditional Leafy Greens',
-          price: 70,
-          unit: 'per bunch',
-          wholesaleNote: 'Bundle pricing available',
-          desc: 'Tender traditional amaranth greens packed with iron and vitamins.',
-          img: 'https://images.unsplash.com/photo-1518977822534-7049a61ee0c2?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'kunde',
-          name: 'Kunde (Cowpea Leaves)',
-          category: 'Vegetables',
-          subcategory: 'Indigenous & Traditional Leafy Greens',
-          price: 75,
-          unit: 'per bunch',
-          wholesaleNote: 'Bundle pricing available',
-          desc: 'Fresh farm kunde leaves, delicious braised with onions and cream.',
-          img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'sagaa',
-          name: 'Sagaa (Spider Plant)',
-          category: 'Vegetables',
-          subcategory: 'Indigenous & Traditional Leafy Greens',
-          price: 90,
-          unit: 'per bunch',
-          wholesaleNote: 'Bundle pricing available',
-          desc: 'Authentic, pesticide-free sagaa picked young for a balanced earthy taste.',
-          img: 'https://images.unsplash.com/photo-1566842600175-97dca489844f?auto=format&fit=crop&w=700&q=80'
-        },
+    const marqueeTrack = document.getElementById("marqueeTrack");
+    [...MARQUEE_IMAGES, ...MARQUEE_IMAGES].forEach((item) => {
+      const card = document.createElement("figure");
+      card.className = "w-72 sm:w-80 shrink-0 rounded-2xl overflow-hidden border border-sage bg-cream";
+      card.innerHTML = `
+        <img src="${item.src}" alt="${item.label}" loading="lazy" class="w-full h-48 object-cover" />
+        <figcaption class="px-3.5 py-2 text-xs font-semibold text-forest">${item.label}</figcaption>
+      `;
+      marqueeTrack.appendChild(card);
+    });
 
-        // COMMON LEAFY & SALAD GREENS
-        {
-          id: 'sukuma-wiki',
-          name: 'Sukuma Wiki (Collard Greens)',
-          category: 'Vegetables',
-          subcategory: 'Common Leafy & Salad Greens',
-          price: 50,
-          unit: 'per bunch',
-          wholesaleNote: 'Sack pricing available',
-          desc: 'Crisp, dark-green organic sukuma wiki grown without chemical sprays.',
-          img: 'https://images.unsplash.com/photo-1524179091875-bf99a9a6af57?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'organic-spinach',
-          name: 'Organic Spinach',
-          category: 'Vegetables',
-          subcategory: 'Common Leafy & Salad Greens',
-          price: 60,
-          unit: 'per bunch',
-          wholesaleNote: 'Bundle pricing available',
-          desc: 'Lush, sweet baby-to-medium spinach leaves harvested daily.',
-          img: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'crisp-lettuce',
-          name: 'Crisp Lettuce',
-          category: 'Vegetables',
-          subcategory: 'Common Leafy & Salad Greens',
-          price: 90,
-          unit: 'per head',
-          wholesaleNote: 'Crate pricing available',
-          desc: 'Crunchy garden lettuce grown by the river for salads and wraps.',
-          img: 'https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?auto=format&fit=crop&w=700&q=80'
-        },
+    // Catalogue covering requested Meat, Vegetables, and Milk & Eggs subcategories
+    const PRODUCTS = [
+      { id: "goat", name: "Goat Meat (1kg)", group: "meat", sub: "Goat meat", price: 850, img: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=700&q=80" },
+      { id: "beef", name: "Grass-Fed Beef (1kg)", group: "meat", sub: "Beef", price: 780, img: "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=700&q=80" },
+      { id: "chicken", name: "Free-Range Chicken", group: "meat", sub: "Chicken meat", price: 1100, img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=700&q=80" },
+      { id: "pork", name: "Farm Pork Cuts (1kg)", group: "meat", sub: "Pork", price: 720, img: "https://images.unsplash.com/photo-1602470520998-f4a52199a3d6?auto=format&fit=crop&w=700&q=80" },
+      { id: "fish", name: "River/Pond Fish", group: "meat", sub: "Fish", price: 650, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80" },
 
-        // VINE VEGETABLES
-        {
-          id: 'vine-tomatoes',
-          name: 'Vine-Ripened Tomatoes',
-          category: 'Vegetables',
-          subcategory: 'Vine Vegetables',
-          price: 160,
-          unit: 'per kg',
-          wholesaleNote: 'Crate pricing available',
-          desc: 'Plump, sun-ripened red tomatoes bursting with natural sweetness.',
-          img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'butternut',
-          name: 'Butternut Squash',
-          category: 'Vegetables',
-          subcategory: 'Vine Vegetables',
-          price: 140,
-          unit: 'per kg',
-          wholesaleNote: 'Sack pricing available',
-          desc: 'Creamy, nutty organic butternut great for roasting and soups.',
-          img: 'https://images.unsplash.com/photo-1570586437263-ab629fccc818?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'courgettes',
-          name: 'Courgettes (Zucchini)',
-          category: 'Vegetables',
-          subcategory: 'Vine Vegetables',
-          price: 150,
-          unit: 'per kg',
-          wholesaleNote: 'Crate pricing available',
-          desc: 'Young, glossy green courgettes perfect for grilling and stir-fries.',
-          img: 'https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=700&q=80'
-        },
+      { id: "managu", name: "Managu Bunch", group: "veg", sub: "Indigenous & Traditional Leafy Greens", price: 80, img: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=700&q=80" },
+      { id: "lettuce", name: "Crisp Salad Greens", group: "veg", sub: "Common Leafy & Salad Greens", price: 120, img: "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?auto=format&fit=crop&w=700&q=80" },
+      { id: "tomatoes", name: "Vine Tomatoes (1kg)", group: "veg", sub: "Vine Vegetables", price: 160, img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=700&q=80" },
+      { id: "herbs", name: "Culinary Herbs Bundle", group: "veg", sub: "Culinary Herbs", price: 90, img: "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=700&q=80" },
+      { id: "beans", name: "Organic Beans (1kg)", group: "veg", sub: "Brassicas & Legumes", price: 240, img: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=700&q=80" },
+      { id: "sweetpotato", name: "Sweet Potatoes (2kg)", group: "veg", sub: "Roots & Tubers", price: 220, img: "https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?auto=format&fit=crop&w=700&q=80" },
 
-        // CULINARY HERBS
-        {
-          id: 'dhania',
-          name: 'Dhania (Coriander)',
-          category: 'Vegetables',
-          subcategory: 'Culinary Herbs',
-          price: 30,
-          unit: 'per bunch',
-          wholesaleNote: 'Bundle pricing available',
-          desc: 'Aromatic fresh dhania harvested with roots to stay crisp longer.',
-          img: 'https://images.unsplash.com/photo-1589927986089-35812388d1f4?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'rosemary',
-          name: 'Fresh Rosemary',
-          category: 'Vegetables',
-          subcategory: 'Culinary Herbs',
-          price: 50,
-          unit: 'per bunch',
-          wholesaleNote: 'Bundle pricing available',
-          desc: 'Fragrant sprigs of organic rosemary for roasts and herbal teas.',
-          img: 'https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'mint',
-          name: 'Fresh Mint',
-          category: 'Vegetables',
-          subcategory: 'Culinary Herbs',
-          price: 40,
-          unit: 'per bunch',
-          wholesaleNote: 'Bundle pricing available',
-          desc: 'Bright, cooling garden mint for chai, infused water, and salads.',
-          img: 'https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=700&q=80'
-        },
+      { id: "milk", name: "Fresh Farm Milk (1L)", group: "dairy", sub: "Milk & Eggs", price: 110, img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80" },
+      { id: "eggs", name: "Farm Eggs (Tray of 30)", group: "dairy", sub: "Milk & Eggs", price: 450, img: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=700&q=80" }
+    ];
 
-        // BRASSICAS & LEGUMES
-        {
-          id: 'cabbage',
-          name: 'Organic Cabbage',
-          category: 'Vegetables',
-          subcategory: 'Brassicas & Legumes',
-          price: 80,
-          unit: 'per head',
-          wholesaleNote: 'Sack pricing available',
-          desc: 'Tight, crisp heads of green cabbage grown in rich Muthwani soil.',
-          img: 'https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'broccoli',
-          name: 'Fresh Broccoli',
-          category: 'Vegetables',
-          subcategory: 'Brassicas & Legumes',
-          price: 180,
-          unit: 'per kg',
-          wholesaleNote: 'Crate pricing available',
-          desc: 'Vibrant, firm organic broccoli florets rich in antioxidants.',
-          img: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'wairimu-beans',
-          name: 'Wairimu Beans',
-          category: 'Vegetables',
-          subcategory: 'Brassicas & Legumes',
-          price: 220,
-          unit: 'per kg',
-          wholesaleNote: '90 kg sack available',
-          desc: 'Sun-dried, clean red Wairimu beans that cook up rich and tender.',
-          img: 'https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'green-maize',
-          name: 'Green Maize',
-          category: 'Vegetables',
-          subcategory: 'Brassicas & Legumes',
-          price: 40,
-          unit: 'per cob',
-          wholesaleNote: 'Bag pricing available',
-          desc: 'Sweet, milky green maize picked fresh for githeri or roasting.',
-          img: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=700&q=80'
-        },
+    const cart = new Map();
+    const storeGrid = document.getElementById("storeGrid");
+    const categoryDropdown = document.getElementById("categoryDropdown");
+    const storeSearch = document.getElementById("storeSearch");
 
-        // ROOTS & TUBERS
-        {
-          id: 'red-onions',
-          name: 'Red Onions',
-          category: 'Vegetables',
-          subcategory: 'Roots & Tubers',
-          price: 140,
-          unit: 'per kg',
-          wholesaleNote: 'Net bag pricing available',
-          desc: 'Firm, pungent red bulb onions cured naturally under the sun.',
-          img: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'sweet-potatoes',
-          name: 'Sweet Potatoes',
-          category: 'Vegetables',
-          subcategory: 'Roots & Tubers',
-          price: 120,
-          unit: 'per kg',
-          wholesaleNote: 'Sack pricing available',
-          desc: 'Naturally sweet, starchy ngwaci harvested fresh for breakfast or dinner.',
-          img: 'https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'organic-carrots',
-          name: 'Organic Carrots',
-          category: 'Vegetables',
-          subcategory: 'Roots & Tubers',
-          price: 110,
-          unit: 'per kg',
-          wholesaleNote: 'Bag pricing available',
-          desc: 'Crunchy, bright orange carrots washed clean in fresh water.',
-          img: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'arrowroots',
-          name: 'Arrowroots (Nduma)',
-          category: 'Vegetables',
-          subcategory: 'Roots & Tubers',
-          price: 190,
-          unit: 'per kg',
-          wholesaleNote: 'Sack pricing available',
-          desc: 'Wholesome, soft-cooking riverside nduma straight from wet-bed plots.',
-          img: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=700&q=80'
-        },
-
-        // MILK & EGGS
-        {
-          id: 'organic-milk',
-          name: 'Farm-Fresh Organic Milk',
-          category: 'Milk & Eggs',
-          subcategory: 'Milk & Eggs',
-          price: 90,
-          unit: 'per 1 Litre',
-          wholesaleNote: 'Bulk jerrycan pricing available',
-          desc: 'Creamy raw organic milk from pasture-fed dairy cows, bottled fresh daily.',
-          img: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'eggs-tray',
-          name: 'Free-Range Kienyeji Eggs (Tray of 30)',
-          category: 'Milk & Eggs',
-          subcategory: 'Milk & Eggs',
-          price: 450,
-          unit: 'per tray of 30',
-          wholesaleNote: 'KES 450 tray · Free 5 km delivery',
-          desc: 'Rich golden-yolk eggs collected every morning from our free-range hens.',
-          img: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=700&q=80'
-        },
-        {
-          id: 'eggs-single',
-          name: 'Free-Range Kienyeji Egg (Single)',
-          category: 'Milk & Eggs',
-          subcategory: 'Milk & Eggs',
-          price: 16,
-          unit: 'per egg',
-          wholesaleNote: 'Save with a tray of 30 (KES 450)',
-          desc: 'Order just the number of farm-fresh kienyeji eggs you need.',
-          img: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=700&q=80'
-        }
-      ];
-
-      // State
-      let cart = [];
-      let currentFilter = 'all';
-      let currentSearch = '';
-      let toastTimer = null;
-
-      // DOM Helpers
-      const $ = (id) => document.getElementById(id);
-
-      // Initialize Year
-      $('footerYear').textContent = new Date().getFullYear();
-
-      // Sticky Header Scroll State
-      const header = $('siteHeader');
-      window.addEventListener('scroll', () => {
-        header.classList.toggle('scrolled', window.scrollY > 16);
-      }, { passive: true });
-
-      // Mobile Menu Toggle
-      const mobileMenuBtn = $('mobileMenuBtn');
-      const mobileMenu = $('mobileMenu');
-      const menuIconOpen = $('menuIconOpen');
-      const menuIconClose = $('menuIconClose');
-
-      function setMobileMenu(open) {
-        mobileMenu.classList.toggle('hidden', !open);
-        menuIconOpen.classList.toggle('hidden', open);
-        menuIconClose.classList.toggle('hidden', !open);
-        mobileMenuBtn.setAttribute('aria-expanded', String(open));
-      }
-
-      mobileMenuBtn.addEventListener('click', () => {
-        setMobileMenu(mobileMenu.classList.contains('hidden'));
+    function renderProducts() {
+      const filterVal = categoryDropdown.value;
+      const query = storeSearch.value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const key = `${p.group}:${p.sub}`;
+        const matchesCat = filterVal === "all" || filterVal === key;
+        const matchesText = !query || p.name.toLowerCase().includes(query) || p.sub.toLowerCase().includes(query);
+        return matchesCat && matchesText;
       });
 
-      // Toast Notification
-      function showToast(msg) {
-        const toast = $('toast');
-        $('toastText').textContent = msg;
-        toast.classList.remove('translate-y-24', 'opacity-0');
-        toast.classList.add('translate-y-0', 'opacity-100');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.add('translate-y-24', 'opacity-0');
-          toast.classList.remove('translate-y-0', 'opacity-100');
-        }, 2400);
-      }
-
-      // ==================== VIEW ROUTING (HASH SUPPORT) ====================
-      const validViews = ['home', 'store', 'contact'];
-
-      function switchView(viewName, updateHash = true) {
-        const target = validViews.includes(viewName) ? viewName : 'home';
-        validViews.forEach((v) => {
-          $(`view-${v}`).classList.toggle('active', v === target);
-        });
-
-        // Update active nav link underline
-        document.querySelectorAll('.nav-link').forEach((link) => {
-          const isActive = link.dataset.nav === target;
-          link.classList.toggle('text-forest', isActive);
-          link.classList.toggle('border-maize', isActive);
-          link.classList.toggle('border-transparent', !isActive);
-          link.classList.toggle('text-ink/80', !isActive);
-        });
-
-        setMobileMenu(false);
-        if (updateHash) {
-          history.replaceState(null, '', '#' + target);
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      document.querySelectorAll('[data-nav]').forEach((el) => {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          switchView(el.dataset.nav);
-        });
-      });
-
-      // Category Preview Cards on Home -> Open Store pre-filtered
-      document.querySelectorAll('[data-open-category]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const cat = btn.dataset.openCategory;
-          currentFilter = `cat:${cat}`;
-          $('categoryDropdown').value = currentFilter;
-          syncQuickPills();
-          renderProducts();
-          switchView('store');
-        });
-      });
-
-      // Handle initial hash & browser back/forward
-      function handleHash() {
-        const hash = location.hash.replace('#', '').toLowerCase();
-        switchView(validViews.includes(hash) ? hash : 'home', false);
-      }
-      window.addEventListener('hashchange', handleHash);
-      handleHash();
-
-      // ==================== STORE FILTERING & RENDERING ====================
-      function syncQuickPills() {
-        document.querySelectorAll('.pill-btn').forEach((btn) => {
-          const active = btn.dataset.pill === currentFilter;
-          btn.classList.toggle('bg-forest', active);
-          btn.classList.toggle('text-cream', active);
-          btn.classList.toggle('border-forest', active);
-          btn.classList.toggle('bg-white', !active);
-          btn.classList.toggle('text-ink', !active);
-          btn.classList.toggle('border-sage', !active);
-        });
-      }
-
-      function getFilteredProducts() {
-        const q = currentSearch.trim().toLowerCase();
-        return PRODUCTS.filter((p) => {
-          const matchesFilter =
-            currentFilter === 'all' ||
-            (currentFilter.startsWith('cat:') && p.category === currentFilter.slice(4)) ||
-            (currentFilter.startsWith('sub:') && p.subcategory === currentFilter.slice(4));
-
-          const matchesSearch =
-            !q ||
-            p.name.toLowerCase().includes(q) ||
-            p.desc.toLowerCase().includes(q) ||
-            p.category.toLowerCase().includes(q) ||
-            p.subcategory.toLowerCase().includes(q);
-
-          return matchesFilter && matchesSearch;
-        });
-      }
-
-      function renderProducts() {
-        const grid = $('productGrid');
-        const list = getFilteredProducts();
-        $('productCount').textContent = `Showing ${list.length} product${list.length === 1 ? '' : 's'}`;
-
-        if (list.length === 0) {
-          grid.innerHTML = '';
-          $('emptyStoreState').classList.remove('hidden');
-          return;
-        }
-        $('emptyStoreState').classList.add('hidden');
-
-        grid.innerHTML = list.map((p) => `
-          <article class="bg-white border border-sage rounded-2xl overflow-hidden shadow-soft hover:shadow-lift transition-all flex flex-col group">
-            <div class="h-48 bg-sage/60 relative overflow-hidden">
-              <img
-                src="${p.img}"
-                alt="${p.name}"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.style.opacity='0'"
-              />
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-cream/95 text-forest text-[11px] font-bold uppercase tracking-wide shadow-sm">
-                ${p.subcategory === p.category ? p.category : p.category}
-              </span>
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col">
-              <p class="text-[11px] font-semibold text-moss uppercase tracking-wider mb-1 line-clamp-1">${p.subcategory}</p>
-              <h3 class="font-serif font-bold text-lg text-forest leading-snug mb-1.5">${p.name}</h3>
-              <p class="text-xs text-ink/70 leading-relaxed mb-4 flex-1">${p.desc}</p>
-
-              <div class="pt-3 border-t border-sage/70 flex items-end justify-between gap-2 mb-4">
+      storeGrid.innerHTML = filtered.length
+        ? filtered.map((p) => `
+            <article class="bg-white rounded-2xl border border-sage overflow-hidden flex flex-col">
+              <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-44 object-cover" />
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                 <div>
-                  <p class="font-serif font-bold text-xl text-forest leading-none">${formatKES(p.price)}</p>
-                  <p class="text-[11px] text-ink/60 mt-1">${p.unit}</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-moss">${p.sub}</p>
+                  <h3 class="font-display font-bold text-lg mt-0.5">${p.name}</h3>
                 </div>
-                <span class="text-[10px] font-semibold text-moss bg-sage/40 px-2 py-1 rounded-full text-right leading-tight">${p.wholesaleNote}</span>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <div class="inline-flex items-center border border-sage rounded-full bg-cream/70 h-10 px-1">
-                  <button type="button" data-qty-minus="${p.id}" aria-label="Decrease quantity" class="w-7 h-7 rounded-full hover:bg-sage text-forest font-bold flex items-center justify-center">&minus;</button>
-                  <span id="card-qty-${p.id}" class="w-6 text-center text-sm font-bold text-ink">1</span>
-                  <button type="button" data-qty-plus="${p.id}" aria-label="Increase quantity" class="w-7 h-7 rounded-full hover:bg-sage text-forest font-bold flex items-center justify-center">+</button>
+                <div class="flex items-center justify-between pt-2 border-t border-sage/70">
+                  <span class="font-bold text-forest">${kes(p.price)}</span>
+                  <button type="button" data-add="${p.id}" class="bg-maize text-forest font-semibold text-sm px-3.5 py-1.5 rounded-full hover:bg-amber-300 transition">
+                    Add to Cart
+                  </button>
                 </div>
-                <button type="button" data-add-to-cart="${p.id}" class="flex-1 h-10 rounded-full bg-forest text-cream hover:bg-moss transition-colors text-xs sm:text-sm font-semibold px-3">
-                  Add to Cart
-                </button>
               </div>
-            </div>
-          </article>
-        `).join('');
+            </article>
+          `).join("")
+        : `<p class="col-span-full text-center py-12 text-forest/70">No items match that filter.</p>`;
+    }
 
-        // Bind card quantity steppers & Add to Cart buttons
-        list.forEach((p) => {
-          const qtyEl = $(`card-qty-${p.id}`);
-          const minusBtn = grid.querySelector(`[data-qty-minus="${p.id}"]`);
-          const plusBtn = grid.querySelector(`[data-qty-plus="${p.id}"]`);
-          const addBtn = grid.querySelector(`[data-add-to-cart="${p.id}"]`);
+    categoryDropdown.addEventListener("change", renderProducts);
+    storeSearch.addEventListener("input", renderProducts);
 
-          minusBtn.addEventListener('click', () => {
-            const val = Math.max(1, parseInt(qtyEl.textContent, 10) - 1);
-            qtyEl.textContent = val;
-          });
-          plusBtn.addEventListener('click', () => {
-            const val = Math.min(50, parseInt(qtyEl.textContent, 10) + 1);
-            qtyEl.textContent = val;
-          });
-          addBtn.addEventListener('click', () => {
-            const qty = parseInt(qtyEl.textContent, 10) || 1;
-            addToCart(p, qty);
-            qtyEl.textContent = 1;
-            const orig = addBtn.textContent;
-            addBtn.textContent = 'Added!';
-            addBtn.classList.add('bg-maize', 'text-ink');
-            addBtn.classList.remove('bg-forest', 'text-cream');
-            setTimeout(() => {
-              addBtn.textContent = orig;
-              addBtn.classList.remove('bg-maize', 'text-ink');
-              addBtn.classList.add('bg-forest', 'text-cream');
-            }, 900);
-          });
-        });
-      }
-
-      $('categoryDropdown').addEventListener('change', (e) => {
-        currentFilter = e.target.value;
-        syncQuickPills();
-        renderProducts();
-      });
-
-      document.querySelectorAll('.pill-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          currentFilter = btn.dataset.pill;
-          $('categoryDropdown').value = currentFilter;
-          syncQuickPills();
-          renderProducts();
-        });
-      });
-
-      $('storeSearch').addEventListener('input', (e) => {
-        currentSearch = e.target.value;
-        renderProducts();
-      });
-
-      $('resetStoreFiltersBtn').addEventListener('click', () => {
-        currentFilter = 'all';
-        currentSearch = '';
-        $('storeSearch').value = '';
-        $('categoryDropdown').value = 'all';
-        syncQuickPills();
-        renderProducts();
-      });
-
-      // ==================== SHOPPING CART DRAWER ====================
-      function openCart() {
-        $('cartBackdrop').classList.remove('opacity-0', 'invisible');
-        $('cartDrawer').classList.remove('translate-x-full');
-        document.body.classList.add('overflow-hidden');
-      }
-
-      function closeCart() {
-        $('cartBackdrop').classList.add('opacity-0', 'invisible');
-        $('cartDrawer').classList.add('translate-x-full');
-        document.body.classList.remove('overflow-hidden');
-      }
-
-      $('openCartBtn').addEventListener('click', openCart);
-      $('closeCartBtn').addEventListener('click', closeCart);
-      $('cartBackdrop').addEventListener('click', closeCart);
-
-      function addToCart(product, qty) {
-        const existing = cart.find((item) => item.id === product.id);
-        if (existing) {
-          existing.qty += qty;
-        } else {
-          cart.push({
-            id: product.id,
-            name: product.name,
-            unit: product.unit,
-            price: product.price,
-            img: product.img,
-            qty
-          });
-        }
-        renderCart();
-        showToast(`${product.name} added to basket`);
-      }
-
-      function updateCartQty(id, delta) {
-        const item = cart.find((i) => i.id === id);
-        if (!item) return;
-        item.qty += delta;
-        if (item.qty <= 0) {
-          cart = cart.filter((i) => i.id !== id);
-        }
-        renderCart();
-      }
-
-      function removeCartItem(id) {
-        cart = cart.filter((i) => i.id !== id);
-        renderCart();
-      }
-
-      function renderCart() {
-        const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-        const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-
-        $('cartBadge').textContent = totalQty;
-        $('drawerCount').textContent = totalQty;
-        $('cartSubtotal').textContent = formatKES(subtotal);
-
-        const container = $('cartItemsContainer');
-        const footer = $('cartFooter');
-
-        if (cart.length === 0) {
-          footer.classList.add('hidden');
-          container.innerHTML = `
-            <div class="h-full flex flex-col items-center justify-center text-center py-12">
-              <span class="w-16 h-16 rounded-full bg-sage/50 text-forest flex items-center justify-center mb-4">
-                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
-              </span>
-              <h3 class="font-serif font-bold text-xl text-forest mb-1.5">Your basket is empty</h3>
-              <p class="text-sm text-ink/65 max-w-xs mb-6">Add organic meat, fresh greens, raw milk, or farm eggs to get started.</p>
-              <button type="button" id="emptyCartBrowseBtn" class="px-6 py-3 rounded-full bg-forest text-cream text-sm font-semibold hover:bg-moss transition-colors">Browse Store</button>
-            </div>
-          `;
-          const browseBtn = $('emptyCartBrowseBtn');
-          if (browseBtn) {
-            browseBtn.addEventListener('click', () => {
-              closeCart();
-              switchView('store');
-            });
-          }
-          return;
-        }
-
-        footer.classList.remove('hidden');
-        container.innerHTML = cart.map((item) => `
-          <div class="flex gap-3.5 bg-white border border-sage rounded-2xl p-3">
-            <img src="${item.img}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover bg-sage shrink-0" />
-            <div class="flex-1 min-w-0">
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="font-serif font-bold text-sm text-forest leading-tight">${item.name}</h4>
-                <button type="button" data-remove="${item.id}" aria-label="Remove ${item.name}" class="text-ink/40 hover:text-red-600 transition-colors p-0.5">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
-              </div>
-              <p class="text-[11px] text-ink/60 mt-0.5">${formatKES(item.price)} &middot; ${item.unit}</p>
-              <div class="flex items-center justify-between mt-3">
-                <div class="inline-flex items-center border border-sage rounded-full bg-cream h-8 px-1">
-                  <button type="button" data-cminus="${item.id}" aria-label="Decrease" class="w-6 h-6 rounded-full hover:bg-sage text-forest font-bold flex items-center justify-center">&minus;</button>
-                  <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
-                  <button type="button" data-cplus="${item.id}" aria-label="Increase" class="w-6 h-6 rounded-full hover:bg-sage text-forest font-bold flex items-center justify-center">+</button>
-                </div>
-                <span class="font-bold text-sm text-forest">${formatKES(item.price * item.qty)}</span>
-              </div>
-            </div>
-          </div>
-        `).join('');
-
-        container.querySelectorAll('[data-cminus]').forEach((b) => b.addEventListener('click', () => updateCartQty(b.dataset.cminus, -1)));
-        container.querySelectorAll('[data-cplus]').forEach((b) => b.addEventListener('click', () => updateCartQty(b.dataset.cplus, 1)));
-        container.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => removeCartItem(b.dataset.remove)));
-      }
-
-      // WhatsApp Checkout from Cart Drawer
-      $('checkoutWhatsAppBtn').addEventListener('click', () => {
-        if (cart.length === 0) return;
-        const name = $('cartCustName').value.trim();
-        const locationText = $('cartCustLocation').value.trim();
-        const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-
-        const lines = [
-          'Hi Muthwani Farm, I would like to place an order:',
-          '',
-          ...cart.map((i) => `• ${i.qty}x ${i.name} (${i.unit}) — ${formatKES(i.price * i.qty)}`),
-          '',
-          `Total: ${formatKES(subtotal)}`
-        ];
-        if (name) lines.push(`Name: ${name}`);
-        if (locationText) lines.push(`Delivery Location: ${locationText}`);
-
-        window.open(buildWAUrl(lines.join('\n')), '_blank', 'noopener');
-      });
-
-      // ==================== CONTACT FORM -> WHATSAPP ====================
-      $('contactForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = $('cName').value.trim();
-        const contact = $('cContact').value.trim();
-        const type = $('cType').value;
-        const date = $('cDate').value;
-        const message = $('cMessage').value.trim();
-
-        const lines = [
-          `Hi Muthwani Farm (${type}),`,
-          `Name: ${name}`,
-          `Contact: ${contact}`
-        ];
-        if (date) lines.push(`Preferred Date: ${date}`);
-        lines.push(`Message: ${message}`);
-
-        window.open(buildWAUrl(lines.join('\n')), '_blank', 'noopener');
-        showToast('Opening WhatsApp with your inquiry...');
-      });
-
-      // Initial renders
-      renderProducts();
+    storeGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add]");
+      if (!btn) return;
+      const prod = PRODUCTS.find((x) => x.id === btn.dataset.add);
+      if (!prod) return;
+      const existing = cart.get(prod.id);
+      cart.set(prod.id, { ...prod, qty: existing ? existing.qty + 1 : 1 });
       renderCart();
-    })();
+      btn.textContent = "Added";
+      setTimeout(() => { btn.textContent = "Add to Cart"; }, 700);
+    });
+
+    // Cart Drawer
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const openCart = () => { cartDrawer.classList.remove("translate-x-full"); cartBackdrop.classList.remove("hidden"); };
+    const closeCart = () => { cartDrawer.classList.add("translate-x-full"); cartBackdrop.classList.add("hidden"); };
+    document.getElementById("cartOpenBtn").addEventListener("click", openCart);
+    document.getElementById("cartCloseBtn").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", closeCart);
+
+    function renderCart() {
+      const items = [...cart.values()];
+      const count = items.reduce((s, i) => s + i.qty, 0);
+      const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
+      document.getElementById("cartBadge").textContent = count;
+      document.getElementById("cartSubtotal").textContent = kes(subtotal);
+
+      const container = document.getElementById("cartItems");
+      container.innerHTML = items.length
+        ? items.map((i) => `
+            <div class="flex items-center justify-between gap-3 bg-cream rounded-xl p-3 border border-sage">
+              <div>
+                <p class="font-semibold text-sm">${i.name}</p>
+                <p class="text-xs text-forest/70">${kes(i.price)} each</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-qty="${i.id}:-1" class="w-7 h-7 rounded-full bg-white border border-sage font-bold">&minus;</button>
+                <span class="text-sm font-bold w-5 text-center">${i.qty}</span>
+                <button type="button" data-qty="${i.id}:+1" class="w-7 h-7 rounded-full bg-maize font-bold">+</button>
+              </div>
+            </div>
+          `).join("")
+        : `<p class="text-sm text-forest/70 text-center py-8">Your basket is empty.</p>`;
+
+      const name = document.getElementById("cartName").value.trim();
+      const loc = document.getElementById("cartLocation").value.trim();
+      const lines = items.map((i) => `- ${i.qty}x ${i.name} (${kes(i.qty * i.price)})`).join("\n");
+      const msg = items.length
+        ? `Hi Muthwani Farm, I'd like to order:\n${lines}\nSubtotal: ${kes(subtotal)}${name ? `\nName: ${name}` : ""}${loc ? `\nLocation: ${loc}` : ""}`
+        : "Hi Muthwani Farm, I'd like to place an order.";
+      document.getElementById("checkoutWaBtn").href = waUrl(msg);
+    }
+
+    document.getElementById("cartItems").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-qty]");
+      if (!btn) return;
+      const [id, deltaStr] = btn.dataset.qty.split(":");
+      const item = cart.get(id);
+      if (!item) return;
+      const next = item.qty + Number(deltaStr);
+      if (next <= 0) cart.delete(id);
+      else cart.set(id, { ...item, qty: next });
+      renderCart();
+    });
+    document.getElementById("cartName").addEventListener("input", renderCart);
+    document.getElementById("cartLocation").addEventListener("input", renderCart);
+
+    // Navigation Views
+    function showView(view) {
+      document.querySelectorAll(".view-section").forEach((s) => s.classList.toggle("active", s.id === `view-${view}`));
+      document.querySelectorAll(".nav-link").forEach((btn) => {
+        const active = btn.dataset.nav === view;
+        btn.classList.toggle("border-maize", active);
+        btn.classList.toggle("text-forest", active);
+        btn.classList.toggle("border-transparent", !active);
+        btn.classList.toggle("text-forest/75", !active);
+      });
+      if (location.hash !== `#${view}`) history.replaceState(null, "", `#${view}`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-nav]").forEach((el) => el.addEventListener("click", () => showView(el.dataset.nav)));
+    window.addEventListener("hashchange", () => {
+      const v = location.hash.replace("#", "");
+      if (["home", "store", "contact"].includes(v)) showView(v);
+    });
+
+    // Contact / Tour Form
+    document.getElementById("directWaBtn").href = waUrl("Hi Muthwani Farm, I'd like to ask about produce and farm tours.");
+    document.getElementById("inquiryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("inqName").value.trim();
+      const topic = document.getElementById("inqType").value;
+      const notes = document.getElementById("inqGuests").value.trim();
+      const text = `Hi Muthwani Farm, my name is ${name}. Inquiry: ${topic}${notes ? ` (${notes})` : ""}.`;
+      window.open(waUrl(text), "_blank", "noopener");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+    const initial = location.hash.replace("#", "");
+    if (["store", "contact"].includes(initial)) showView(initial);
   </script>
 </body>
 </html>
