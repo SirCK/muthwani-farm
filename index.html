@@ -233,7 +233,7 @@
                 <label for="inqType" class="block text-sm font-semibold mb-1">Topic</label>
                 <select id="inqType" class="w-full border border-sage rounded-xl px-4 py-2.5 text-sm bg-white">
                   <option value="Guided Farm Tour">Guided Farm Tour</option>
-                  <option value="Bulk / Wholesale Order">Bulk / Wholesale Order</option>
+                  <option value="Bulk / Wholesale Ordergit ">Bulk / Wholesale Order</option>
                   <option value="River-Side Hotel / Land Inquiry">River-Side Hotel / Land Inquiry</option>
                 </select>
               </div>
@@ -249,14 +249,14 @@
         </div>
 
         <!-- Shields-safe Location Card (replaces third-party iframe) -->
-        <div class="bg-white rounded-2xl border border-sage overflow-hidden grid md:grid-cols-2">
+    <div class="bg-white rounded-2xl border border-sage overflow-hidden grid md:grid-cols-2">
           <div class="p-6 sm:p-8 flex flex-col justify-center">
             <p class="text-xs font-bold uppercase tracking-wider text-moss">Find Us</p>
             <h2 class="font-display font-extrabold text-3xl mt-1">Visit Muthwani Farm</h2>
             <p class="mt-3 text-sm text-forest/80 leading-relaxed">
-              Located in Muthwani near the river. Embedded map frames are omitted so privacy browsers with Shields active never show broken-frame icons.
+              Located in the wider Muthwani area near the river. Exact directions and gate details are shared once you book a farm tour or confirm an order on WhatsApp.
             </p>
-            <p class="mt-4 text-xs font-mono text-forest/70">Coordinates: -1.4070797, 37.170786</p>
+            <p class="mt-4 text-xs font-mono text-forest/70">General Area: Muthwani (-1.4071, 37.1708)</p>
             <div class="mt-6">
               <a
                 href="https://www.google.com/maps/place/muthwani/@-1.4074355,37.165693,2256m/data=!3m1!1e3!4m6!3m5!1s0x182f797654e4dce9:0xb9eaac94858ef178!8m2!3d-1.4070797!4d37.170786!16s%2Fg%2F11b6_cbk76"
@@ -264,17 +264,20 @@
                 rel="noopener"
                 class="inline-flex items-center gap-2 bg-maize text-forest font-bold px-5 py-3 rounded-full hover:bg-amber-300 transition"
               >
-                Open in Google Maps &nearr;
+                Open Muthwani in Google Maps &nearr;
               </a>
             </div>
           </div>
-          <div class="bg-forest text-white p-8 flex flex-col items-center justify-center min-h-[260px]">
-            <div class="radius-ring">
-              <div class="text-center">
-                <span class="block text-xs uppercase tracking-widest text-maize font-bold">5 km Zone</span>
-                <span class="font-display font-bold text-lg">Muthwani</span>
-              </div>
+
+          <div class="relative min-h-[300px] bg-forest text-white">
+            <div id="muthwaniAreaMap" class="w-full h-full min-h-[300px] z-0"></div>
+            <div id="mapFallback" class="hidden absolute inset-0 p-8 flex flex-col items-center justify-center text-center bg-forest">
+              <p class="text-xs uppercase tracking-widest text-maize font-bold">5 km Delivery Zone</p>
+              <p class="font-display font-bold text-xl mt-2">Muthwani Area</p>
+              <p class="text-xs text-white/80 mt-2 max-w-xs">Tap &ldquo;Open Muthwani in Google Maps&rdquo; to explore the area.</p>
             </div>
+          </div>
+        </div>
             <p class="mt-4 text-xs text-white/75 text-center max-w-xs">
               Morning harvest dispatch &amp; on-site farm tour check-in point.
             </p>
@@ -312,9 +315,35 @@
       <p class="text-white/60">&copy; <span id="year"></span> Muthwani Farm</p>
     </div>
   </footer>
-
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const WHATSAPP = "254700000000";
+    (() => {
+      const areaCenter = [-1.4070797, 37.170786];
+      const fallback = document.getElementById("mapFallback");
+      if (typeof L === "undefined") {
+        if (fallback) fallback.classList.remove("hidden");
+        return;
+      }
+      const map = L.map("muthwaniAreaMap", { scrollWheelZoom: false }).setView(areaCenter, 13);
+      const layer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap"
+      });
+      layer.on("tileerror", () => {
+        if (fallback) fallback.classList.remove("hidden");
+      });
+      layer.addTo(map);
+      L.circle(areaCenter, {
+        radius: 5000,
+        color: "#f0b90b",
+        fillColor: "#f0b90b",
+        fillOpacity: 0.14
+      }).addTo(map);
+    })();
+  </script>
+  <script>
+    const WHATSAPP = "254714346767";
     const waUrl = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
     const kes = (n) => `KES ${Number(n).toLocaleString("en-KE")}`;
 
