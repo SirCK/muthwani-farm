@@ -1,15 +1,27 @@
 const WHATSAPP = "254714346767";
     const waUrl = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-    const kes = (n) => `KES ${Number(n).toLocaleString("en-KE")}`;
+    // Smaller, compressed Unsplash images load much faster than the originals.
+const sized = (url, w) => url.split("?")[0] + `?auto=format&fit=crop&w=${w}&q=70`;
+// Local illustrations shown if a photo fails to load.
+const FALLBACK = { goat: "steak", beef: "steak", pork: "steak", chicken: "chicken", fish: "fish", managu: "managu", lettuce: "sukuma", tomatoes: "tomato", herbs: "managu", beans: "beans", sweetpotato: "sweetpotato", milk: "milk", eggs: "eggs" };
+document.addEventListener("error", (e) => {
+  const t = e.target;
+  if (!(t instanceof HTMLImageElement) || t.dataset.fb) return;
+  t.dataset.fb = "1";
+  t.src = `images/${t.dataset.fallback || "maize"}.svg`;
+  t.classList.remove("object-cover");
+  t.classList.add("object-contain", "p-6", "bg-sage/40");
+}, true);
+const kes = (n) => `KES ${Number(n).toLocaleString("en-KE")}`;
 const priceText = (p) => (p.price == null ? "Ask for price" : kes(p.price));
 
     // 5 Marquee Images
     const MARQUEE_IMAGES = [
-      { src: "https://images.unsplash.com/photo-1500937359365-8b5a6926c592?auto=format&fit=crop&w=900&q=80", label: "Green fields" },
-      { src: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80", label: "Fresh Vegetables" },
-      { src: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=900&q=80", label: "Farm Cuts" },
-      { src: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=900&q=80", label: "Fresh Milk & Eggs" },
-      { src: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80", label: "Harvest Basket" }
+      { src: "https://images.unsplash.com/photo-1500937359365-8b5a6926c592?auto=format&fit=crop&w=900&q=80", label: "Green fields", fb: "maize" },
+      { src: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80", label: "Fresh Vegetables", fb: "sukuma" },
+      { src: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=900&q=80", label: "Farm Cuts", fb: "steak" },
+      { src: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=900&q=80", label: "Fresh Milk & Eggs", fb: "milk" },
+      { src: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80", label: "Harvest Basket", fb: "tomato" }
     ];
 
     const marqueeTrack = document.getElementById("marqueeTrack");
@@ -17,7 +29,7 @@ const priceText = (p) => (p.price == null ? "Ask for price" : kes(p.price));
       const card = document.createElement("figure");
       card.className = "w-72 sm:w-80 shrink-0 rounded-2xl overflow-hidden border border-sage bg-cream";
       card.innerHTML = `
-        <img src="${item.src}" alt="${item.label}" loading="lazy" class="w-full h-48 object-cover" />
+        <img src="${sized(item.src, 640)}" alt="${item.label}" width="640" height="430" loading="lazy" decoding="async" data-fallback="${item.fb || "maize"}" class="w-full h-48 object-cover" />
         <figcaption class="px-3.5 py-2 text-xs font-semibold text-forest">${item.label}</figcaption>
       `;
       marqueeTrack.appendChild(card);
@@ -60,7 +72,7 @@ const priceText = (p) => (p.price == null ? "Ask for price" : kes(p.price));
       storeGrid.innerHTML = filtered.length
         ? filtered.map((p) => `
             <article class="bg-white rounded-2xl border border-sage overflow-hidden flex flex-col">
-              <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-44 object-cover" />
+              <img src="${sized(p.img, 520)}" alt="${p.name}" width="520" height="352" loading="lazy" decoding="async" data-fallback="${FALLBACK[p.id] || "maize"}" class="w-full h-44 object-cover" />
               <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                 <div>
                   <p class="text-[11px] font-bold uppercase tracking-wider text-moss">${p.sub}</p>
@@ -164,6 +176,7 @@ const priceText = (p) => (p.price == null ? "Ask for price" : kes(p.price));
       });
       if (location.hash !== `#${view}`) history.replaceState(null, "", `#${view}`);
       window.scrollTo({ top: 0, behavior: "smooth" });
+      if (view === "contact" && window.initMuthwaniMap) setTimeout(window.initMuthwaniMap, 80);
     }
 
     document.querySelectorAll("[data-nav]").forEach((el) => el.addEventListener("click", () => showView(el.dataset.nav)));
