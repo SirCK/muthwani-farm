@@ -1,9 +1,10 @@
 const WHATSAPP = "254714346767";
     const waUrl = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
     // Smaller, compressed Unsplash images load much faster than the originals.
-const sized = (url, w) => url.split("?")[0] + `?auto=format&fit=crop&w=${w}&q=70`;
+// Only Unsplash links get resized; your own files in the images folder are used as they are.
+const sized = (url, w) => url.startsWith("http") ? url.split("?")[0] + `?auto=format&fit=crop&w=${w}&q=70` : url;
 // Local illustrations shown if a photo fails to load.
-const FALLBACK = { goat: "steak", beef: "steak", pork: "steak", chicken: "chicken", fish: "fish", managu: "managu", lettuce: "sukuma", tomatoes: "tomato", herbs: "managu", beans: "beans", sweetpotato: "sweetpotato", milk: "milk", eggs: "eggs" };
+const FALLBACK = { goat: "steak", beef: "steak", pork: "steak", chicken: "chicken", fish: "fish", managu: "managu", lettuce: "sukuma", tomatoes: "tomato", herbs: "managu", beans: "beans", sweetpotato: "sweetpotato", potatoes: "potato", milk: "milk", eggs: "eggs" };
 document.addEventListener("error", (e) => {
   const t = e.target;
   if (!(t instanceof HTMLImageElement) || t.dataset.fb) return;
@@ -17,7 +18,7 @@ const priceText = (p) => (p.price == null ? "Ask for price" : kes(p.price));
 
     // 5 Marquee Images
     const MARQUEE_IMAGES = [
-      { src: "https://images.unsplash.com/photo-1500937359365-8b5a6926c592?auto=format&fit=crop&w=900&q=80", label: "Green fields", fb: "maize" },
+      { src: "images/farm-fresh-produce.jpg", label: "Fresh green produce", fb: "sukuma" },
       { src: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80", label: "Fresh Vegetables", fb: "sukuma" },
       { src: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=900&q=80", label: "Farm Cuts", fb: "steak" },
       { src: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=900&q=80", label: "Fresh Milk & Eggs", fb: "milk" },
@@ -48,7 +49,8 @@ const priceText = (p) => (p.price == null ? "Ask for price" : kes(p.price));
       { id: "tomatoes", name: "Vine Tomatoes (1kg)", group: "veg", sub: "Vine Vegetables", price: 160, img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=700&q=80" },
       { id: "herbs", name: "Culinary Herbs Bundle", group: "veg", sub: "Culinary Herbs", price: 90, img: "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=700&q=80" },
       { id: "beans", name: "Organic Beans (1kg)", group: "veg", sub: "Brassicas & Legumes", price: 240, img: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=700&q=80" },
-      { id: "sweetpotato", name: "Sweet Potatoes (2kg)", group: "veg", sub: "Roots & Tubers", price: 220, img: "https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?auto=format&fit=crop&w=700&q=80" },
+      { id: "sweetpotato", name: "Sweet Potatoes (2kg)", group: "veg", sub: "Roots & Tubers", price: 220, img: "images/sweet-potatoes.jpg" },
+      { id: "potatoes", name: "Irish Potatoes", group: "veg", sub: "Roots & Tubers", price: null, img: "images/potatoes.jpg" },
 
       { id: "milk", name: "Fresh Farm Milk (1L)", group: "dairy", sub: "Milk & Eggs", price: 110, img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80" },
       { id: "eggs", name: "Farm Eggs (Tray of 30)", group: "dairy", sub: "Milk & Eggs", price: 450, img: "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=700&q=80" }
