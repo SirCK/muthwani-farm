@@ -48,7 +48,7 @@
   const prevBtn = document.getElementById("lensPrev");
   const nextBtn = document.getElementById("lensNext");
   if (!track || !dotsWrap) return;
-setActive(closest)
+//setActive(closest)
   // Build cards
   SLIDES.forEach((item, i) => {
     const card = document.createElement("figure");
