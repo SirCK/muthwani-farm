@@ -1,0 +1,167 @@
+/* Lens Card Slider — modular styles */
+.lens-shell {
+  position: relative;
+}
+
+.lens-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.5rem;
+  padding: 1.25rem 1.5rem 1.75rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lens-track::-webkit-scrollbar {
+  display: none;
+}
+
+.lens-card {
+  flex: 0 0 82%;
+  max-width: 440px;
+  scroll-snap-align: center;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #f6f8f2;
+  border: 1px solid #d5e0d4;
+  transform: scale(0.93);
+  opacity: 0.72;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+              opacity 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+@media (min-width: 640px) {
+  .lens-card {
+    flex: 0 0 58%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lens-card {
+    flex: 0 0 38%;
+  }
+}
+
+.lens-card.is-active {
+  transform: scale(1);
+  opacity: 1;
+  box-shadow: 0 18px 38px -18px rgba(22, 56, 42, 0.32);
+}
+
+.lens-card img {
+  width: 100%;
+  height: 17rem;
+  object-fit: cover;
+  display: block;
+}
+
+.lens-card img.focus-top {
+  object-position: top center;
+}
+
+.lens-caption {
+  padding: 0.9rem 1.1rem 1rem;
+}
+
+.lens-caption-title {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #16382a;
+}
+
+.lens-caption-sub {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: rgba(22, 56, 42, 0.72);
+}
+
+.lens-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.lens-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid #d5e0d4;
+  background: #ffffff;
+  color: #16382a;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.lens-btn:hover {
+  background: #e9efe8;
+}
+
+.lens-btn:active {
+  transform: scale(0.94);
+}
+
+.lens-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.lens-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: #cbd8c9;
+  border: 0;
+  padding: 0;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.lens-dot.is-active {
+  width: 1.4rem;
+  background: #16382a;
+}
+/* Story cards: staggered scroll reveal + tactile hover */
+.story-card[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.story-card[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.story-card[data-reveal].is-visible:hover {
+  transform: translateY(-4px);
+  border-color: #2f6b3a;
+  box-shadow: 0 14px 28px -18px rgba(22, 56, 42, 0.28);
+  transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-card[data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens-card {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
