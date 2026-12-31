@@ -1,157 +1,157 @@
-// Lens Card Slider — keeps the center card sharp and side cards softly scaled back
 (() => {
   const SLIDES = [
     {
       src: "assets/hero-pasture.jpg",
+      fb: "assets/hero-pasture.jpg",
       alt: "Open pasture and sky at Muthwani Farm",
-      title: "Open Pasture",
-      sub: "Natural grazing land in Muthwani",
+      title: "Muthwani Pastures",
+      sub: "Rotational grazing and healthy livestock",
       focusTop: false,
-      fb: "maize"
     },
     {
       src: "assets/founder-herd.jpg",
-      alt: "Standing in the Muthwani Farm pasture with cattle grazing behind",
-      title: "Meet the Land & Herd",
-      sub: "Free-range cattle on Day One",
+      fb: "assets/founder-herd.jpg",
+      alt: "Muthwani Farm cattle and founder in the field",
+      title: "Hands-On Stewardship",
+      sub: "Ethical care from pasture to table",
       focusTop: true,
-      fb: "steak"
     },
-    {
-      src: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=75",
-      alt: "Fresh organic vegetables",
-      title: "Fresh Produce",
-      sub: "Leafy greens, herbs & seasonal harvests",
-      focusTop: false,
-      fb: "sukuma"
-    },
-    {
-      src: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=900&q=75",
-      alt: "Fresh farm milk and eggs",
-      title: "Milk & Eggs",
-      sub: "Daily farm staples delivered fresh",
-      focusTop: false,
-      fb: "milk"
-    },
-    {
-      src: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=900&q=75",
-      alt: "Fresh farm meat cuts",
-      title: "Pasture-Raised Cuts",
-      sub: "Goat meat, beef, chicken & pork",
-      focusTop: false,
-      fb: "steak"
-    }
   ];
 
   const track = document.getElementById("lensTrack");
   const dotsWrap = document.getElementById("lensDots");
   const prevBtn = document.getElementById("lensPrev");
   const nextBtn = document.getElementById("lensNext");
-  if (!track || !dotsWrap) return;
-//setActive(closest)
-  // Build cards
-  SLIDES.forEach((item, i) => {
+  const shell = track ? track.closest(".lens-shell") || track.parentElement : null;
+
+  if (!track) return;
+
+  const cards = SLIDES.map((item, i) => {
     const card = document.createElement("figure");
     card.className = "lens-card" + (i === 0 ? " is-active" : "");
-    card.innerHTML = `
-      <img
-        src="${item.src}"
-        alt="${item.alt}"
-        loading="lazy"
-        decoding="async"
-        data-fallback="${item.fb}"
-        class="${item.focusTop ? "focus-top" : ""}"
-      />
-      <figcaption class="lens-caption">
-        <p class="lens-caption-title">${item.title}</p>
-        <p class="lens-caption-sub">${item.sub}</p>
-      </figcaption>
-    `;
-    track.appendChild(card);
 
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "lens-dot" + (i === 0 ? " is-active" : "");
-    dot.setAttribute("aria-label", `Go to slide ${i + 1}: ${item.title}`);
-    dot.addEventListener("click", () => scrollToSlide(i));
-    dotsWrap.appendChild(dot);
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.alt;
+    img.loading = "eager";
+    img.decoding = "async";
+    img.dataset.fallback = item.fb;
+    if (item.focusTop) img.classList.add("focus-top");
+
+    img.addEventListener("error", () => {
+      if (img.dataset.fallback && img.src.indexOf(img.dataset.fallback) === -1) {
+        img.src = img.dataset.fallback;
+      }
+    });
+
+    const caption = document.createElement("figcaption");
+    caption.className = "lens-caption";
+
+    const title = document.createElement("p");
+    title.className = "lens-caption-title";
+    title.textContent = item.title;
+
+    const sub = document.createElement("p");
+    sub.className = "lens-caption-sub";
+    sub.textContent = item.sub;
+
+    caption.appendChild(title);
+    caption.appendChild(sub);
+    card.appendChild(img);
+    card.appendChild(caption);
+
+    return card;
   });
 
-  const cards = [...track.querySelectorAll(".lens-card")];
-  const dots = [...dotsWrap.querySelectorAll(".lens-dot")];
-  let activeIndex = 0;
-
-  function setActive(index) {
-    activeIndex = Math.max(0, Math.min(cards.length - 1, index));
-    cards.forEach((c, i) => c.classList.toggle("is-active", i === activeIndex));
-    dots.forEach((d, i) => d.classList.toggle("is-active", i === activeIndex));
-  }
-
-  function scrollToSlide(index) {
-    const target = cards[Math.max(0, Math.min(cards.length - 1, index))];
-    if (!target) return;
-    target.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    setActive(index);
-  }
-
-  // Highlight whichever card is closest to the center as the user scrolls/swipes
-  let rafId = null;
-  track.addEventListener("scroll", () => {
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(() => {
-      const center = track.scrollLeft + track.clientWidth / 2;
-      let closest = 0;
-      let minDist = Infinity;
-      cards.forEach((card, i) => {
-        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-        const dist = Math.abs(center - cardCenter);
-        if (dist < minDist) {
-          minDist = dist;
-          closest = i;
-        }
+  // Repeat cards enough times so wide screens and -50% marquee wrap stay seamless
+  const baseSet = [...cards];
+  while (baseSet.length < 4) {
+    cards.forEach((card, idx) => {
+      const extraClone = card.cloneNode(true);
+      extraClone.classList.remove("is-active");
+      extraClone.setAttribute("aria-hidden", "true");
+      extraClone.querySelectorAll("img").forEach((img) => {
+        img.loading = "eager";
       });
-      setActive(closest);
-		  let autoTimer = null;
-	  const startAuto = () => {
-		stopAuto();
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		autoTimer = setInterval(() => {
-		  const next = (activeIndex + 1) % cards.length;
-		  scrollToSlide(next);
-		}, 4500);
-	  };
-	  const stopAuto = () => {
-		if (autoTimer) clearInterval(autoTimer);
-		autoTimer = null;
+      baseSet.push(extraClone);
+      if (baseSet.length >= 4 && idx === cards.length - 1) return;
+    });
+  }
+
+  const marqueeWrap = document.createElement("div");
+  marqueeWrap.className = "lens-marquee-track";
+
+  baseSet.forEach((card) => marqueeWrap.appendChild(card));
+  baseSet.forEach((card) => {
+    const clone = card.cloneNode(true);
+    clone.classList.remove("is-active");
+    clone.setAttribute("aria-hidden", "true");
+    clone.querySelectorAll("img").forEach((img) => {
+      img.loading = "eager";
+    });
+    marqueeWrap.appendChild(clone);
+  });
+
+  track.innerHTML = "";
+  track.appendChild(marqueeWrap);
+
+  let activeIndex = 0;
+  const dots = [];
+
+  const setActive = (index) => {
+    activeIndex = ((index % cards.length) + cards.length) % cards.length;
+    const allCards = marqueeWrap.querySelectorAll(".lens-card");
+    allCards.forEach((card, idx) => {
+      card.classList.toggle("is-active", idx % cards.length === activeIndex);
+    });
+    dots.forEach((dot, idx) => {
+      const isCurrent = idx === activeIndex;
+      dot.classList.toggle("is-active", isCurrent);
+      dot.setAttribute("aria-selected", String(isCurrent));
+    });
   };
 
-  track.addEventListener("pointerenter", stopAuto);
-  track.addEventListener("pointerleave", startAuto);
-  track.addEventListener("touchstart", stopAuto, { passive: true });
-  startAuto();
+  if (dotsWrap) {
+    dotsWrap.innerHTML = "";
+    cards.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "lens-dot" + (i === 0 ? " is-active" : "");
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", `Show slide ${i + 1}`);
+      dot.setAttribute("aria-selected", String(i === 0));
+      dot.addEventListener("click", () => {
+        setActive(i);
+        marqueeWrap.classList.add("is-paused");
+      });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
     });
-  }, { passive: true });
-
-  if (prevBtn) prevBtn.addEventListener("click", () => scrollToSlide(activeIndex - 1));
-  if (nextBtn) nextBtn.addEventListener("click", () => scrollToSlide(activeIndex + 1));
-  // Staggered scroll reveal for story cards
-  const revealCards = [...document.querySelectorAll("[data-reveal]")];
-  if (revealCards.length) {
-    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      revealCards.forEach((el) => el.classList.add("is-visible"));
-    } else {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-      );
-      revealCards.forEach((el) => observer.observe(el));
-    }
   }
-  
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      setActive(activeIndex - 1);
+      marqueeWrap.classList.add("is-paused");
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      setActive(activeIndex + 1);
+      marqueeWrap.classList.add("is-paused");
+    });
+  }
+
+  const pauseMarquee = () => marqueeWrap.classList.add("is-paused");
+  const resumeMarquee = () => marqueeWrap.classList.remove("is-paused");
+
+  track.addEventListener("pointerdown", pauseMarquee, { passive: true });
+  window.addEventListener("pointerup", resumeMarquee, { passive: true });
+  window.addEventListener("pointercancel", resumeMarquee, { passive: true });
+
+  if (shell) {
+    shell.addEventListener("mouseenter", pauseMarquee);
+    shell.addEventListener("mouseleave", resumeMarquee);
+  }
 })();

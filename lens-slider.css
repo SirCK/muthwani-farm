@@ -160,3 +160,86 @@
     opacity: 1;
   }
 }
+/* Hero readability scrim + high-contrast eyebrow pill */
+#view-home .hero-overlay,
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 34, 25, 0.58) 0%,
+    rgba(12, 34, 25, 0.36) 52%,
+    rgba(12, 34, 25, 0.62) 100%
+  );
+}
+
+.hero-eyebrow,
+#view-home [data-hero-eyebrow] {
+  background: rgba(16, 44, 33, 0.82);
+  color: #f4f7f2;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+}
+
+@media (max-width: 640px) {
+  .hero-eyebrow,
+  #view-home [data-hero-eyebrow] {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.65rem;
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.35;
+  }
+}
+#lensTrack {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+}
+
+#lensTrack .lens-marquee-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 1rem;
+  width: max-content;
+  will-change: transform;
+  animation: lensMarquee 32s linear infinite;
+}
+
+#lensTrack .lens-card {
+  flex: 0 0 22rem;
+  max-width: 22rem;
+  flex-shrink: 0;
+}
+
+.lens-shell:hover #lensTrack .lens-marquee-track,
+.lens-shell:focus-within #lensTrack .lens-marquee-track,
+#lensTrack .lens-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes lensMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  #lensTrack .lens-marquee-track {
+    gap: 0.75rem;
+    animation-duration: 24s;
+  }
+
+  #lensTrack .lens-card {
+    flex: 0 0 78vw;
+    max-width: 78vw;
+  }
+
+  #lensTrack .lens-card img {
+    height: 11.5rem;
+  }
+}
