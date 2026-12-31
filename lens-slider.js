@@ -48,7 +48,7 @@
   const prevBtn = document.getElementById("lensPrev");
   const nextBtn = document.getElementById("lensNext");
   if (!track || !dotsWrap) return;
-
+setActive(closest)
   // Build cards
   SLIDES.forEach((item, i) => {
     const card = document.createElement("figure");
@@ -111,6 +111,24 @@
         }
       });
       setActive(closest);
+		  let autoTimer = null;
+	  const startAuto = () => {
+		stopAuto();
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		autoTimer = setInterval(() => {
+		  const next = (activeIndex + 1) % cards.length;
+		  scrollToSlide(next);
+		}, 4500);
+	  };
+	  const stopAuto = () => {
+		if (autoTimer) clearInterval(autoTimer);
+		autoTimer = null;
+  };
+
+  track.addEventListener("pointerenter", stopAuto);
+  track.addEventListener("pointerleave", startAuto);
+  track.addEventListener("touchstart", stopAuto, { passive: true });
+  startAuto();
     });
   }, { passive: true });
 
